@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import Icon from '$lib/components/Icon.svelte';
-	import SEO from '$lib/components/SEO.svelte';
-	import { SITE_URL, createBreadcrumbSchema } from '$lib/seo';
+	import Icon from '#lib/components/Icon.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import { SITE_URL, createBreadcrumbSchema } from '#lib/seo.ts';
 
 	let { data }: { data: PageData } = $props();
 	const project = $derived(data.project);
@@ -32,69 +32,75 @@
 </script>
 
 <SEO
-	title="{project.title} · Overview · Kakaraparty Srirama Srikar"
-	description="{project.summary}"
+	title="{project.title} | Kakaraparty Srirama Srikar"
+	description={project.summary}
 	canonicalUrl="{SITE_URL}/projects/{project.slug}"
 	type="article"
 	keywords="{project.title}, {project.stack.join(', ')}, Kakaraparty Srirama Srikar, IIT Palakkad"
 	structuredData={[breadcrumbSchema, softwareSchema]}
 />
 
-<div class="py-8 sm:py-12 max-w-3xl mx-auto space-y-8">
+<div class="space-y-8 py-10 sm:py-12">
 	<!-- Top Breadcrumb -->
 	<div>
 		<a
 			href="/projects"
-			class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors group"
+			class="glass-pill group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-faint)] hover:text-[var(--text-main)]"
 		>
-			<Icon name="arrow-left" size={14} class="group-hover:-translate-x-0.5 transition-transform" />
-			<span>Back to all projects</span>
+			<Icon name="arrow-left" size={14} class="transition-transform group-hover:-translate-x-0.5" />
+			<span>Back to projects</span>
 		</a>
 	</div>
 
 	<!-- Header Area -->
-	<div class="space-y-4 border-b border-[var(--border-subtle)] pb-8">
-		<div class="flex flex-wrap items-center gap-3">
+	<div class="glass-card space-y-4 rounded-3xl p-6 sm:p-8">
+		<div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-faint)]">
 			{#if project.category}
-				<span class="text-xs font-mono text-[var(--text-faint)] font-medium uppercase tracking-wider">
-					{project.category}
-				</span>
+				<span class="tracking-wider uppercase">{project.category}</span>
 			{/if}
 			{#if project.startDate}
-				<span class="text-xs font-mono text-[var(--text-muted)]">
-					{project.startDate} {#if project.endDate && project.endDate !== project.startDate}- {project.endDate}{/if}
+				<span>|</span>
+				<span class="tabular-nums">
+					{project.startDate}{#if project.endDate && project.endDate !== project.startDate}{' - '}{project.endDate ===
+						'present'
+							? 'Present'
+							: project.endDate}{/if}
 				</span>
 			{/if}
 		</div>
 
-		<h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-main)] leading-tight">
+		<h1
+			class="text-2xl leading-tight font-semibold tracking-tight text-[var(--text-main)] sm:text-3xl"
+		>
 			{project.title}
 		</h1>
 
-		<p class="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+		<p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
 			{project.summary}
 		</p>
 
-		<!-- Stack Badges -->
+		<!-- Stack -->
 		<div class="flex flex-wrap items-center gap-1.5 pt-1">
 			{#each project.stack as tech}
-				<span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium text-[var(--text-muted)] bg-[var(--bg-surface-subtle)] border border-[var(--border-main)]">
+				<span class="linear-chip rounded px-2 py-0.5 font-mono text-xs">
 					{tech}
 				</span>
 			{/each}
 		</div>
 
-		<!-- Links / CTAs -->
-		<div class="flex flex-wrap items-center gap-2.5 pt-3">
+		<!-- Links -->
+		<div class="flex flex-wrap items-center gap-5 pt-2 text-sm">
 			{#if project.links.github}
 				<a
 					href={project.links.github}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-[var(--accent-text)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-xs transition-colors"
+					class="editorial-link inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]"
 				>
 					<Icon name="github" size={15} />
-					<span>{#if project.links.backend}Frontend Repository{:else}View Source Code{/if}</span>
+					<span>
+						{#if project.links.backend}Frontend Repository{:else}Source Code{/if}
+					</span>
 				</a>
 			{/if}
 
@@ -103,7 +109,7 @@
 					href={project.links.backend}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--text-main)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-main)] shadow-xs transition-colors"
+					class="editorial-link inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]"
 				>
 					<Icon name="github" size={15} />
 					<span>Backend Repository</span>
@@ -115,77 +121,112 @@
 					href={project.links.demo}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--text-main)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-main)] shadow-xs transition-colors"
+					class="editorial-link inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]"
 				>
-					<Icon name="external-link" size={15} />
+					<Icon name="external-link" size={14} />
 					<span>Live Deployment</span>
 				</a>
 			{/if}
 
 			{#if project.links.note}
-				<div class="p-2.5 rounded-lg text-xs font-mono text-[var(--text-muted)] bg-[var(--bg-surface-subtle)] border border-[var(--border-main)]">
+				<span class="font-mono text-xs text-[var(--text-faint)]">
 					{project.links.note}
-				</div>
+				</span>
 			{/if}
 		</div>
 	</div>
 
-	<!-- Overview Section -->
+	<!-- Editorial Diagram / Illustration -->
+	{#if project.illustration}
+		<div
+			class="overflow-hidden rounded-3xl border border-[var(--border-main)] bg-[#F8F3EA] p-2 shadow-xs"
+		>
+			<img
+				src={project.illustration}
+				alt="{project.title} architecture diagram"
+				class="h-auto w-full rounded-2xl object-cover"
+			/>
+		</div>
+	{/if}
+
+	<!-- Overview -->
 	{#if project.overview}
-		<section class="space-y-3">
-			<h2 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-main)]">
-				Overview & Architecture
-			</h2>
-			<p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+		<section class="glass-card space-y-2.5 rounded-3xl p-6 sm:p-7">
+			<h2 class="text-lg font-semibold text-[var(--text-main)]">Overview</h2>
+			<p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
 				{project.overview}
 			</p>
 		</section>
 	{/if}
 
-	<!-- Architecture / Technical Approach Section -->
+	<!-- Problem -->
+	{#if project.problem}
+		<section class="glass-card space-y-2.5 rounded-3xl p-6 sm:p-7">
+			<h2 class="text-lg font-semibold text-[var(--text-main)]">Problem</h2>
+			<p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+				{project.problem}
+			</p>
+		</section>
+	{/if}
+
+	<!-- Architecture & Process -->
 	{#if project.approach}
-		<section class="space-y-3 p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)]">
-			<h2 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-main)] flex items-center gap-2">
-				<Icon name="terminal" size={18} class="text-[var(--text-muted)]" />
-				<span>Technical Design & Implementation</span>
-			</h2>
-			<p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+		<section class="glass-card space-y-2.5 rounded-3xl p-6 sm:p-7">
+			<h2 class="text-lg font-semibold text-[var(--text-main)]">Architecture and Design</h2>
+			<p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
 				{project.approach}
 			</p>
 		</section>
 	{/if}
 
-	<!-- Highlights Section -->
-	<section class="space-y-4">
-		<h2 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-main)]">
-			Key Engineering Highlights
-		</h2>
-		<ul class="space-y-3 list-none">
+	<!-- Implementation Highlights -->
+	<section class="glass-card space-y-3 rounded-3xl p-6 sm:p-7">
+		<h2 class="text-lg font-semibold text-[var(--text-main)]">Implementation Highlights</h2>
+		<ul class="list-none space-y-2.5">
 			{#each project.highlights as highlight}
-				<li class="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-start gap-3 shadow-2xs">
-					<div class="mt-1 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"></div>
-					<span class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
-						{highlight}
-					</span>
+				<li
+					class="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base"
+				>
+					<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--primary)]"></span>
+					<span>{highlight}</span>
 				</li>
 			{/each}
 		</ul>
 	</section>
 
+	<!-- Results / Outcomes -->
+	{#if project.results && project.results.length > 0}
+		<section class="glass-card space-y-3 rounded-3xl p-6 sm:p-7">
+			<h2 class="text-lg font-semibold text-[var(--text-main)]">Outcomes</h2>
+			<ul class="list-none space-y-2.5">
+				{#each project.results as res}
+					<li
+						class="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base"
+					>
+						<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--primary)]"></span>
+						<span>{res}</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
 	<!-- Footer Navigation -->
-	<div class="pt-8 border-t border-[var(--border-subtle)] flex items-center justify-between">
+	<div
+		class="flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8 text-sm"
+	>
 		<a
 			href="/projects"
-			class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
+			class="editorial-link inline-flex items-center gap-1.5 font-medium text-[var(--text-main)]"
 		>
 			<Icon name="arrow-left" size={14} />
-			<span>Explore all projects</span>
+			<span>All projects</span>
 		</a>
 		<a
 			href="/#contact"
-			class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+			class="inline-flex items-center gap-1.5 font-medium text-[var(--text-faint)] transition-colors hover:text-[var(--text-main)]"
 		>
-			<span>Get in touch</span>
+			<span>Contact</span>
 			<Icon name="arrow-right" size={14} />
 		</a>
 	</div>

@@ -1,130 +1,432 @@
 [
-  {
-    "slug": "browser-engine",
-    "title": "Custom Browser Engine",
-    "featured": true,
-    "startDate": "2026-04",
-    "endDate": "2026-04",
-    "category": "Systems & Graphics",
-    "stack": ["C++23", "SDL3", "Lua 5.4", "libcurl", "CMake"],
-    "summary": "Engineered a lightweight, hardware-accelerated browser engine in modern C++23 from first principles, featuring custom HTML/JSON tokenization, recursive box-model & Flexbox layout computation, multi-tab isolation (up to 32 contexts), and an embedded Lua 5.4 scripting runtime with direct C++ DOM bindings.",
-    "overview": "Built as part of Tech GC at IIT Palakkad, Browser-- is a lightweight, high-performance browser engine written entirely from scratch in modern C++23. Unlike web wrappers, it implements its own lexical tokenizer, hierarchical DOM tree representation, box-model & flexbox layout calculator, SDL3 hardware-accelerated rasterizer, and embedded Lua scripting runtime that provides reactive client-side interactivity.",
-    "highlights": [
-      "Built a modular rendering and layout engine from scratch in C++23, featuring custom lexical analysis, hierarchical DOM tree construction, and recursive box-model & Flexbox alignment passes.",
-      "Implemented an embedded Lua 5.4 execution runtime with isolated per-tab environments, two-way C++/Lua DOM bindings, and event-driven reactive DOM mutation APIs.",
-      "Architected a multi-tab runtime managing up to 32 concurrent tabs with state isolation, URL history tracking, non-blocking asynchronous HTTP/HTTPS resource fetching via libcurl, and SDL3 hardware-accelerated rasterization."
-    ],
-    "approach": "The core engine architecture decouples layout computation and rendering into a clean multi-stage pipeline: (1) Lexical analysis and document tree construction, (2) Layout computation with recursive box-model and flexbox alignment passes, and (3) SDL3 rasterization with viewport clipping. For interactivity, each tab creates an isolated Lua state and binds C++ callbacks directly to Lua tables representing DOM nodes. Asynchronous networking via libcurl ensures resource downloads do not block UI dispatch or rendering loops.",
-    "links": {
-      "github": "https://github.com/k-srirama-srikar/browser-minus-minus"
-    },
-    "hasCaseStudy": true
-  },
-  {
-    "slug": "tiger-compiler",
-    "title": "Tiger Language Compiler to MIPS Assembly",
-    "featured": true,
-    "startDate": "2026-01",
-    "endDate": "2026-05",
-    "category": "Compilers & Systems",
-    "stack": ["OCaml", "Menhir", "ocamllex", "Dune", "MIPS Assembly"],
-    "summary": "Developed an end-to-end optimizing compiler for the Tiger language targeting SPIM-compatible MIPS assembly in pure functional OCaml, incorporating lexical analysis (ocamllex), LALR parsing (Menhir), static escape analysis, Appel's Tree IR canonicalization, and graph-coloring register allocation with spill handling.",
-    "overview": "Engineered as an in-depth systems project for Compiler Design at IIT Palakkad, this compiler translates Tiger—a statically typed imperative programming language with nested functions, arrays, records, and heap allocation—into SPIM-compatible MIPS assembly. The project spans every phase of modern compiler engineering using pure functional OCaml.",
-    "highlights": [
-      "Engineered a complete Tiger-to-MIPS compiler pipeline spanning lexical analysis (ocamllex), LALR parsing (Menhir), semantic processing, intermediate representation, and SPIM-compatible code generation.",
-      "Designed semantic type checking and static escape analysis to dynamically construct static link activation frames for nested lexical scopes adhering to MIPS calling conventions.",
-      "Implemented Appel's Tree Intermediate Representation (IR), basic-block canonicalization, maximal-munch instruction selection, and Chaitin-Briggs graph-coloring register allocation with spill minimization."
-    ],
-    "approach": "The compiler frontend uses ocamllex and Menhir to produce typed Abstract Syntax Trees with exact source span tracking. Semantic analysis performs type checking and escape analysis before translating AST nodes into Appel's Tree Intermediate Representation. The backend canonicalizes Tree IR into basic blocks and traces, performs maximal-munch instruction selection for the target MIPS ISA, and executes interference-graph-based register allocation with spilling.",
-    "links": {
-      "note": "Course Project: Private GitLab Repository (Source available on request)"
-    },
-    "hasCaseStudy": true
-  },
-  {
-    "slug": "ride-sharing-application",
-    "title": "Ride Sharing & Pooling Platform",
-    "featured": false,
-    "startDate": "2025-03",
-    "endDate": "2025-04",
-    "category": "Distributed Systems & Backend",
-    "stack": ["React", "Django REST Framework", "PostgreSQL", "PostGIS", "JWT"],
-    "summary": "Architected a scalable mobility and carpooling platform backend featuring sub-10ms geospatial driver-rider matching via PostGIS GiST spatial indexing (ST_DWithin), concurrent transaction isolation for zero-overbooking seat allocation, and JWT-authenticated REST APIs.",
-    "overview": "An end-to-end carpooling coordination and real-time geospatial matching platform. Engineered with Django REST Framework and PostgreSQL/PostGIS, the backend optimizes driver routing, spatial radius queries, concurrent seat reservation, and secure payment processing.",
-    "highlights": [
-      "Architected a RESTful mobility platform backend with Django REST Framework, orchestrating rider/driver lifecycles, pooled route scheduling, payments, and JWT session authentication.",
-      "Engineered sub-10ms driver discovery and geospatial proximity queries using PostGIS Geography types and GiST spatial indexes with optimized ST_DWithin filters.",
-      "Enforced ACID consistency across concurrent seat reservations using explicit database row-level locking and atomic transactions, eliminating overbooking race conditions under high concurrency."
-    ],
-    "approach": "Driver matching queries utilize spatial GiST indices on PostGIS Geography types with ST_DWithin to identify eligible drivers within dynamic radiuses under sub-10ms response times. Ride pooling calculates route overlaps and capacity constraints within a database transaction boundary to eliminate overbooking conditions.",
-    "links": {
-      "github": "https://github.com/k-srirama-srikar/ride-sharing-application"
-    },
-    "hasCaseStudy": true
-  },
-  {
-    "slug": "neo-logs",
-    "title": "Neo-Logs: Full-Stack Blogging Platform",
-    "featured": false,
-    "startDate": "2024-06",
-    "endDate": "2024-08",
-    "category": "Full-Stack Web Engineering",
-    "stack": ["ReactJS", "Go", "Go Fiber", "PostgreSQL", "pgxpool", "JWT", "Axios", "Markdown"],
-    "summary": "Engineered a full-stack developer publishing platform featuring a high-throughput, zero-allocation Go Fiber REST API, React frontend, recursive hierarchical discussion trees up to depth 5, pgxpool connection pooling with sub-millisecond database queries, and live Markdown authoring.",
-    "overview": "Neo-Logs is a full-stack, markdown-native publishing and community blogging platform designed for technical authors. The architecture pairs a responsive ReactJS SPA on the frontend with a high-throughput, low-latency Go backend powered by Go Fiber and PostgreSQL via pgxpool. The platform provides full authoring lifecycles, tag-based discovery, user follow graphs, and recursive comment trees.",
-    "highlights": [
-      "Developed a high-throughput Go Fiber REST backend with modular route handlers, zero-allocation routing, JWT auth middleware, and structured request logging.",
-      "Engineered an interactive React frontend with live Markdown rendering, tag filtering, author profiles, and optimistic UI updates.",
-      "Implemented a hierarchical discussion engine supporting nested comment trees up to 5 levels deep using optimized recursive PostgreSQL queries.",
-      "Integrated pgxpool database connection pooling, reducing overhead and maintaining sub-millisecond query response times under high read/write loads."
-    ],
-    "approach": "The backend utilizes Go Fiber's zero-allocation routing and lightweight middleware for rapid JSON serialization and JWT verification. To support hierarchical comment threads up to depth 5 without N+1 query overhead, the PostgreSQL database schema uses parent-child foreign key references with indexing on post and parent IDs. The React frontend interfaces via an Axios API client with automatic token refreshing and optimistic UI updates for comments and follow interactions.",
-    "links": {
-      "github": "https://github.com/k-srirama-srikar/Neo-Logs",
-      "backend": "https://github.com/k-srirama-srikar/Neo-Logs-Backend",
-      "demo": "https://neologs.vercel.app"
-    },
-    "hasCaseStudy": true
-  },
-  {
-    "slug": "ai-interview-simulator",
-    "title": "Multi-Agent AI Interview Simulator",
-    "featured": true,
-    "startDate": "2024-09",
-    "endDate": "2024-11",
-    "category": "Agentic AI & Systems",
-    "stack": ["Python", "LangGraph", "FastMCP", "Google Gemini", "AssemblyAI", "Streamlit"],
-    "summary": "Engineered an interactive voice-driven mock interview system powered by a multi-agent LangGraph orchestration graph and a standalone Model Context Protocol (MCP) server over stdio, featuring human-in-the-loop pauses, dynamic Agent Skills, rubric scoring, and adaptive steering.",
-    "overview": "An end-to-end voice-driven mock interview platform architected with multi-agent orchestration and the Model Context Protocol (MCP). Replacing conventional monolithic single-prompt chat loops, the platform coordinates three specialized LLM agents (Interviewer, Evaluator, Summarizer) through a LangGraph state graph. Human-in-the-loop pauses preserve state while awaiting candidate spoken answers, and an independent FastMCP server encapsulates portable tools for resume parsing, role-tailored Agent Skills, structured rubric scoring, and fallback question retrieval.",
-    "highlights": [
-      "Architected a multi-agent orchestration state machine with LangGraph, employing checkpointers and `interrupt_before` hooks to achieve robust human-in-the-loop execution while awaiting voice transcription.",
-      "Engineered an out-of-process Model Context Protocol (MCP) server using FastMCP over stdio, providing decoupled, portable tools for resume parsing, 1–5 rubric scoring, and question bank lookup.",
-      "Implemented Claude-style dynamic Agent Skills (`technical_swe`, `data_ml`, `behavioral`) loaded into context on-demand to prevent prompt token bloat and maintain domain-specific rigor.",
-      "Integrated real-time vocal transcription and speech-to-text with Google Gemini LLM reasoning and Streamlit, delivering dynamic technical follow-ups and comprehensive candidate scorecards."
-    ],
-    "approach": "The platform decouples user interaction from agent orchestration and tool execution: (1) The Streamlit frontend captures candidate voice responses and feeds transcribed text into graph state, (2) The LangGraph engine unblocks the human-in-the-loop pause and passes execution to the evaluator agent, (3) The evaluator issues MCP tool calls over stdio to score answers against rubric criteria, and (4) The interviewer agent dynamically synthesizes follow-up questions tailored to prior answers or transitions to the summarizer agent for final assessment.",
-    "links": {
-      "github": "https://github.com/k-srirama-srikar/AI-Interview-Simulator"
-    },
-    "hasCaseStudy": true
-  },
-  {
-    "slug": "lens-and-photo-editor",
-    "title": "Lens & Photo Editor Application",
-    "featured": false,
-    "startDate": "2024",
-    "endDate": "2024",
-    "category": "Computer Vision",
-    "stack": ["Python", "OpenCV", "Tkinter", "NumPy"],
-    "summary": "Engineered a real-time computer vision desktop application with OpenCV, NumPy, and Tkinter, featuring facial landmark detection, dynamic AR filters at 30+ FPS, and comprehensive image editing controls.",
-    "overview": "A desktop image processing and augmented reality application. Employs OpenCV cascade classifiers and NumPy matrix transformations to track facial landmarks and overlay animated AR effects on live video feeds in real time.",
-    "highlights": [
-      "Implemented real-time video stream processing and facial landmark tracking at 30+ FPS using OpenCV Haar cascades and matrix operations.",
-      "Designed interactive GUI controls in Tkinter for filter manipulation, color adjustments, edge detection, and image export."
-    ],
-    "links": {
-      "github": "https://github.com/k-srirama-srikar/Lens-and-Photo-Editor-Application"
-    },
-    "hasCaseStudy": false
-  }
+	{
+		"slug": "ai-interview-simulator",
+		"title": "AI Interview Simulator",
+		"featured": true,
+		"startDate": "2026-07",
+		"endDate": "present",
+		"category": "Agentic AI & ML",
+		"illustration": "/images/illustrations/ai-interview.svg",
+		"stack": ["Python", "LangGraph", "FastMCP", "Gemini API", "AssemblyAI", "Streamlit"],
+		"summary": "A stateful multi-agent voice mock interviewer that separates orchestration control flow from external evaluation tools via checkpoints and a standalone MCP server.",
+		"overview": "Single-prompt voice interviewers work well in quick two-turn demos, then drift when real interviews stretch across probing follow-ups, resume claims, and consistent scoring. AI Interview Simulator restructures that monolith into an explicit stateful graph backed by decoupled MCP tooling.",
+		"problem": "Packing question planning, rubric enforcement, transcription handling, and final feedback into one growing prompt causes instructions to compete and makes grading behavior hard to test or reuse.",
+		"highlights": [
+			"Split interview orchestration into a three-agent workflow with durable human-in-the-loop checkpoints that pause cleanly while spoken answers transcribe.",
+			"Isolated resume parsing, 1-to-5 rubric grading, and adaptive role skills behind a standalone stdio Model Context Protocol (MCP) server.",
+			"Added deterministic offline fallback banks so workflows remain runnable and testable even without external API connectivity."
+		],
+		"approach": "Audio captured in Streamlit flows through AssemblyAI into a stateful LangGraph execution loop. At each turn boundary, an evaluator invokes stdio MCP tools that load role-specific rubrics on demand, keeping the core reasoning context sharp before deciding whether to ask a deeper follow-up or compile a feedback report.",
+		"results": [
+			"Turned an unpredictable single-LLM chat loop into a resumable, inspectable interview pipeline.",
+			"Created reusable MCP tools usable by any compatible client without duplicating prompt instructions."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/AI-Interview-Simulator"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "oelp-management-system",
+		"title": "OELP Management System (IIT Palakkad)",
+		"featured": true,
+		"startDate": "2026-08",
+		"endDate": "2026-12",
+		"category": "Distributed Systems & Backend",
+		"illustration": "/images/illustrations/oelp-platform.svg",
+		"stack": ["FastAPI", "React", "PostgreSQL", "Google Workspace API", "Docker", "Pytest"],
+		"summary": "Institute-wide project portal for IIT Palakkad's Open-Ended Lab Project lifecycle, unifying team formation, faculty handshakes, progress tracking, Workspace automation, and grading.",
+		"overview": "Academic portals rarely fail under casual browsing; they break at semester boundaries when hundreds of students negotiate teams, mentors evaluate proposals, and coordinators race grading deadlines. Built for IIT Palakkad's OELP program, this platform replaces fragmented forms and mail threads with one auditable system.",
+		"problem": "Managing competing student invites, direct faculty nominations, mid-semester withdrawals, and multi-panel grading through disconnected spreadsheets leads to stalled approvals and conflicting records.",
+		"highlights": [
+			"Modeled team invitations, faculty handshakes, monthly progress sign-offs, and two-step withdrawals as explicit relational state transitions rather than ad-hoc status flags.",
+			"Automated team communication by provisioning Google Chat discussion spaces, archiving monthly report PDFs in Drive, and dispatching mail alerts behind toggleable workspace adapters.",
+			"Delivered role-tailored views for students, faculty mentors, evaluation panels, and coordinators alongside historical archives, analytics dashboards, and institutional grade exports."
+		],
+		"approach": "Backend route handlers delegate cleanly to domain services over PostgreSQL so complex multi-role rules stay isolated and transactional. External Google Workspace side effects run behind configurable adapters that mirror live behavior in production while swapping cleanly to an inspectable local outbox during testing.",
+		"results": [
+			"Automated multi-term academic operations end-to-end across containerized backend, database migrations, and frontend deployment.",
+			"Verified approval lifecycles, concurrent invite edge cases, and grading calculations with automated unit, integration, and API tests."
+		],
+		"links": {
+			"github": "https://github.com/oelp-iitpkd/oms"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "cs5617-collaborative-networking",
+		"title": "Collaborative Meeting Platform: Networking & Serialization",
+		"featured": true,
+		"startDate": "2026-10",
+		"endDate": "2026-11",
+		"category": "Distributed Systems & Backend",
+		"illustration": "/images/illustrations/cs5617-networking.svg",
+		"stack": ["C#", ".NET", "TCP/UDP Sockets", "Binary Serialization", "MSTest"],
+		"summary": "Low-overhead binary framing and priority-dispatched TCP/UDP transport powering live screen sharing, collaborative whiteboards, chat, and file transfer in a multi-module platform.",
+		"overview": "Real-time collaboration demands two incompatible things at once: strict ordered delivery for chat and file synchronization, and low-latency streaming for live frames and whiteboard strokes. This subsystem provides a shared transport backbone across every real-time module in the platform.",
+		"problem": "Passing verbose JSON packets along hot UDP and TCP paths created serialization bottlenecks, while concurrent desktop modules needed clean fan-out without starving high-priority screen frames.",
+		"highlights": [
+			"Designed compact binary packet layouts paired with 4-byte length-prefixed framing to move high-frequency frames without JSON parsing overhead.",
+			"Built multi-threaded lossy UDP receive and priority-queue dispatch loops supporting unicast, multicast, broadcast, and module-level routing.",
+			"Hardened transport behavior against malformed streams, dual-stack IPv4/IPv6 addressing quirks, and teardown races via 55 automated tests across 4 suites."
+		],
+		"approach": "Instead of forcing every module to write its own socket handling, reliable TCP channels handle ordered control and file traffic while lightweight priority queues govern UDP frame delivery. Framing contracts normalize endpoints consistently across mixed IPv4 and IPv6 environments.",
+		"results": [
+			"Gave independent feature teams a unified, non-blocking transport interface covering reliable streams and prioritized datagrams.",
+			"Validated round-trip binary encoding, malformed payload guards, and thread-safe disposal under automated loopback testing."
+		],
+		"links": {
+			"github": "https://github.com/Software-Engineering-CS5617/project"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "tiger-compiler",
+		"title": "Compiler for Tiger Language to MIPS Assembly",
+		"featured": true,
+		"startDate": "2026-01",
+		"endDate": "2026-05",
+		"category": "Compilers & Systems",
+		"illustration": "/images/illustrations/tiger-compiler.svg",
+		"stack": ["OCaml", "Menhir", "ocamllex", "Dune", "MIPS Assembly"],
+		"summary": "Full ahead-of-time compiler translating statically typed Tiger with nested lexical closures and heap records into runnable SPIM MIPS assembly.",
+		"overview": "Supporting first-class nested functions alongside imperative loops, heap-allocated arrays, and strict hardware register limits tests every boundary of compiler design. This functional OCaml compiler takes source files cleanly from lexing all the way to SPIM-executable MIPS assembly.",
+		"problem": "Allowing inner functions to reference outer stack variables breaks pure register allocation unless escaping variables and static links are resolved before lowering.",
+		"highlights": [
+			"Built an algebraic frontend covering lexical scanning, LALR grammar parsing with precise source diagnostics, semantic type checking, and static escape analysis.",
+			"Lowered checked syntax trees into canonical Tree Intermediate Representation blocks to simplify control flow before instruction selection.",
+			"Added stack-frame layout, static-link chaining for nested lexical scopes, and register allocation with spill handling targeting SPIM MIPS."
+		],
+		"approach": "Keeping every pass cleanly typed in pure functional OCaml catches AST and IR invariants at compile time. Static escape analysis marks variables captured across nested closures before frame layout assigns stack offsets, isolating frontend semantics cleanly from MIPS calling conventions.",
+		"results": [
+			"Compiles full Tiger programs using recursion, nested lexical functions, heap records, arrays, and runtime library calls into executable MIPS assembly."
+		],
+		"links": {
+			"note": "Course Project: Available on request"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "browser-engine",
+		"title": "Custom Browser Engine",
+		"featured": true,
+		"startDate": "2026-04",
+		"endDate": "2026-05",
+		"category": "Systems & Graphics",
+		"illustration": "/images/illustrations/browser-engine.svg",
+		"stack": ["C++23", "SDL3", "Lua 5.4", "libcurl", "CMake"],
+		"summary": "An embeddable C++23 browser runtime built from first principles with a document parser, Flexbox layout solver, 32-tab Lua isolation, and asynchronous HTTP caching.",
+		"overview": "Modern embedded interfaces often pull in gigabytes of Chromium infrastructure just to lay out structured views and run small UI scripts. Browser-- explores how small and deterministic an embeddable runtime can stay when written cleanly from scratch in modern C++23.",
+		"problem": "Coupling network fetches, script execution, DOM mutations, and layout calculation on a single blocking path freezes interactive UI updates.",
+		"highlights": [
+			"Created an independent pipeline from custom JSML tokenization into a mutable DOM tree, a recursive Flexbox-inspired box layout engine, and hardware-accelerated SDL3 rendering.",
+			"Sandboxed up to 32 concurrent tabs with isolated Lua 5.4 execution environments bound to reactive DOM callbacks.",
+			"Offloaded remote fetches and asset caching to non-blocking libcurl workers so slow requests never stall page scrolling or rendering."
+		],
+		"approach": "Treating parsing, layout geometry, and frame drawing as distinct stages prevents cascading redraws on every script mutation. Each tab owns an isolated Lua state communicating through structured DOM hooks, allowing targeted relayout without cross-tab interference.",
+		"results": [
+			"Runs up to 32 concurrent tabs smoothly with independent navigation history, scroll state, script sandboxes, and reactive UI updates."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/browser-minus-minus"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "hierarchical-federated-learning",
+		"title": "Hierarchical Federated Learning Simulator",
+		"featured": false,
+		"startDate": "2025-08",
+		"endDate": "2025-12",
+		"category": "Agentic AI & ML",
+		"stack": ["Python", "PyTorch", "MDS Coding", "CNN", "FEMNIST"],
+		"summary": "Distributed ML simulation evaluating coded communication protocols across erasure-prone client-helper-master networks, awarded an S grade (10/10).",
+		"overview": "Decentralized training degrades quickly when wireless helper relays drop gradient packets unevenly across devices. This open-ended research project explores how error-correcting codes keep federated aggregation accurate over unreliable helper topologies.",
+		"problem": "Uncoded model aggregation loses training signal whenever transient network erasures sever subsets of client-to-helper links.",
+		"highlights": [
+			"Simulated erasure-prone client, helper, and master hierarchies driven by configurable network failure matrices.",
+			"Paired Repetition Coding and Aligned MDS Coding with PyTorch CNN and Logistic Regression workloads on non-IID writer-partitioned FEMNIST data.",
+			"Benchmarked convergence stability across varied erasure tolerances against uncoded baselines."
+		],
+		"approach": "Each client encodes local parameter updates into redundant coded fragments before relaying through intermediate helpers. At aggregation time, the master node reconstructs missing contributions cleanly whenever survival thresholds hold.",
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/hierarchical-federated-learning"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "ride-sharing-application",
+		"title": "Ride Sharing & Pooling Platform",
+		"featured": false,
+		"startDate": "2025-03",
+		"endDate": "2025-04",
+		"category": "Distributed Systems & Backend",
+		"stack": ["React", "Django REST Framework", "PostgreSQL", "PostGIS", "JWT"],
+		"summary": "Geospatial carpooling platform leveraging PostGIS GiST indexing and atomic row-level locking to keep proximity discovery fast and seat reservations race-free.",
+		"overview": "Pooling strangers along shared routes introduces two classic database problems: fast spatial proximity search and preventing double-booked seats when concurrent requests arrive at the exact same moment.",
+		"problem": "Naive coordinate bounding boxes drift across spherical geography, and check-then-update booking logic silently oversells limited car seats under race conditions.",
+		"highlights": [
+			"Modeled spherical earth coordinates in PostGIS indexed with GiST trees for fast configurable radius matching.",
+			"Guarded pooled seat reservations inside atomic transactions with row-level locking so simultaneous riders never overbook a vehicle.",
+			"Built complete rider and driver workflows covering JWT authentication, route pooling, ratings, and payment tracking."
+		],
+		"approach": "Geospatial lookups push distance filtering down into indexed PostgreSQL Geography queries rather than scanning candidate rides in application code, while booking mutations serialize cleanly inside explicit transaction locks.",
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/ride-sharing-application"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "neo-logs",
+		"title": "Neo-Logs: Full-Stack Blogging Platform",
+		"featured": false,
+		"startDate": "2025-01",
+		"endDate": "2025-02",
+		"category": "Full-Stack Web Engineering",
+		"stack": ["ReactJS", "Go", "Go Fiber", "PostgreSQL", "JWT", "Markdown"],
+		"summary": "Lightweight Go Fiber and PostgreSQL publishing platform supporting Markdown composition, author follow feeds, tag discovery, and 5-level nested comment trees.",
+		"overview": "Neo-Logs pairs a fast Go HTTP backend and connection-pooled PostgreSQL store with an interactive React writing interface built for structured long-form publishing and nested technical discussion.",
+		"problem": "Rendering arbitrarily deep discussion threads often spirals into recursive N+1 database queries unless parent-child relationships are bounded and indexed upfront.",
+		"highlights": [
+			"Built modular REST handlers in Go Fiber backed by connection pooling and relational foreign-key guarantees.",
+			"Designed indexed comment threading up to 5 levels deep with JWT-protected authorship and follow feeds.",
+			"Shipped a live split Markdown editor and deployed backend and frontend independently."
+		],
+		"approach": "Schema constraints enforce post, tag, follower, and comment tree integrity at the database layer while Go handles pooling, authentication middleware, and JSON API serialization cleanly.",
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/Neo-Logs",
+			"backend": "https://github.com/k-srirama-srikar/Neo-Logs-Backend",
+			"demo": "https://neologs.vercel.app"
+		},
+		"hasCaseStudy": true
+	},
+	{
+		"slug": "cs5658-gpu-programming",
+		"title": "CUDA Tensor Core & Kernel Synchronization",
+		"featured": false,
+		"startDate": "2026-08",
+		"endDate": "2026-10",
+		"category": "Compilers & Systems",
+		"stack": ["CUDA", "C++", "WMMA Tensor Cores", "FP16/FP32"],
+		"summary": "Low-level GPU kernels exploring mixed-precision WMMA Tensor Core matrix multiplication, grid-wide thread synchronization, and hardware topology inspection.",
+		"overview": "Hardware Tensor Cores unlock dramatic matrix throughput, yet exploiting them requires explicit warp-level fragment scheduling and careful barrier synchronization across thread blocks.",
+		"highlights": [
+			"Programmed tiled 16x16x16 FP16 matrix multiplication accumulating cleanly into FP32 fragments via NVIDIA Tensor Core warp intrinsics.",
+			"Implemented grid-wide thread synchronization combining block barriers with device-level atomic counters.",
+			"Built low-level hardware inspection utilities to measure SM count, warp occupancy limits, and shared memory budgets."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/cs5658-gpu-programming"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "blitz-shell",
+		"title": "Blitz: Custom Unix Shell in Rust",
+		"featured": false,
+		"startDate": "2025-03",
+		"endDate": "2025-03",
+		"category": "Compilers & Systems",
+		"stack": ["Rust", "Systems Programming", "POSIX"],
+		"summary": "Minimal interactive Unix shell in pure Rust standard library handling child process orchestration, directory navigation, and bounded ring-buffer history.",
+		"overview": "Writing a shell from scratch clarifies what actually happens between pressing Enter and a child binary executing cleanly: tokenization, directory state ownership inside the parent process, and bounded command history without external dependencies.",
+		"highlights": [
+			"Built an interactive read-eval-print loop managing built-in navigation alongside forked external processes.",
+			"Maintained a fixed-capacity ring history buffer strictly with Rust standard library primitives."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/blitz"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "file-system-size-explorer",
+		"title": "File System Size Explorer (.NET)",
+		"featured": false,
+		"startDate": "2026-08",
+		"endDate": "2026-09",
+		"category": "Distributed Systems & Backend",
+		"stack": ["C#", ".NET", "Composite Pattern", "Unit Testing"],
+		"summary": "Clean domain-driven file-tree analyzer applying type-safe Composite contracts with cycle prevention and decoupled console rendering.",
+		"overview": "Modeling hierarchical trees becomes fragile whenever presentation logic mixes with node invariants or unrestricted insertions allow cycles. This .NET module separates pure structural traversal from console rendering under automated test coverage.",
+		"highlights": [
+			"Designed type-safe file and directory node abstractions computing recursive storage totals cleanly.",
+			"Added explicit guards rejecting cyclic parent-child references and validated behavior across edge-case unit tests."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/file-system-size-explorer"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "salsa20-file-encryption",
+		"title": "Salsa20 Stream Cipher File Encryptor",
+		"featured": false,
+		"startDate": "2024-09",
+		"endDate": "2024-09",
+		"category": "Security & Cryptography",
+		"stack": ["Python", "Salsa20", "SHA-256", "PyQt5"],
+		"summary": "Ground-up Salsa20 stream cipher implementation pairing SHA-256 key derivation and unique cryptographic nonces with a PyQt5 encryption utility.",
+		"overview": "Stream ciphers offer elegant simplicity on paper yet break catastrophically if nonces ever repeat under the same key. This tool implements Salsa20 quarter-round keystream generation from first principles behind a straightforward desktop file encryptor.",
+		"highlights": [
+			"Implemented Salsa20 core keystream mixing rounds and bitwise stream encryption in pure Python.",
+			"Combined 256-bit SHA-256 passphrase key derivation with OS-random 64-bit nonces and reuse checks inside a PyQt5 GUI."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/File-Encryption-using-Salsa20"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "lens-and-photo-editor",
+		"title": "Lens & Photo Editor Application",
+		"featured": false,
+		"startDate": "2024-04",
+		"endDate": "2024-08",
+		"category": "Computer Vision",
+		"stack": ["Python", "OpenCV", "MediaPipe", "CustomTkinter", "Pillow"],
+		"summary": "Real-time desktop vision studio combining facial landmark tracking for live AR camera overlays with interactive non-destructive photo editing tools.",
+		"overview": "Bridges real-time MediaPipe landmark tracking with OpenCV frame compositing so live camera stickers anchor naturally to face geometry alongside everyday crop, color, and annotation workflows.",
+		"highlights": [
+			"Tracked facial landmarks in live video streams to warp and alpha-blend camera overlays smoothly at frame rate.",
+			"Built interactive desktop controls for cropping, color grading, freehand sketching, and text annotations."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/Lens-and-Photo-Editor-Application"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "rubiks-cube-solver",
+		"title": "OpenCV & Kociemba Rubik's Cube Solver",
+		"featured": false,
+		"startDate": "2025-01",
+		"endDate": "2025-01",
+		"category": "Computer Vision",
+		"stack": ["C++", "Python", "OpenCV", "CMake", "Kociemba"],
+		"summary": "Hybrid vision-to-solver pipeline capturing physical 3x3 cube faces via webcam, computing optimal Kociemba move sequences, and animating the solution in C++.",
+		"overview": "Lighting shifts confuse naive RGB thresholds when reading real Rubik's Cube stickers. This tool pairs guided webcam capture and fast manual sanity checks with Kociemba's two-phase solver and a clean C++ step-by-step visualizer.",
+		"highlights": [
+			"Built OpenCV face-color detection with quick interactive correction before serializing the validated cube state.",
+			"Integrated Kociemba's optimal solver cleanly with a C++ 2D state visualizer built via CMake."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/rubiks-cube-solver"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "smart-watch-project",
+		"title": "ATMega328p Embedded Smartwatch",
+		"featured": false,
+		"startDate": "2024-01",
+		"endDate": "2024-05",
+		"category": "Systems & Graphics",
+		"stack": ["C++", "ATMega328p", "SSD1306 OLED", "DS3231M RTC", "Wokwi"],
+		"summary": "Custom microcontroller smartwatch engineered with The Robotics Club at IIT Palakkad featuring OLED graphics firmware, precision RTC timekeeping, and custom PCB hardware.",
+		"overview": "Running rich UI updates on 2 KB of ATMega328p SRAM forces disciplined memory budgeting. Built collaboratively with IIT Palakkad's Robotics Club, this wearable integrates OLED rendering, battery-backed RTC timekeeping, and a custom LiPo-powered PCB.",
+		"highlights": [
+			"Wrote lean C++ display firmware rendering clock views on an SSD1306 OLED over I2C from a DS3231M RTC module.",
+			"Verified wiring and timing behavior in Wokwi hardware simulation before assembling the custom PCB and enclosure."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/Smart-Watch-Project"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "amdahls-law-benchmark",
+		"title": "Amdahl's Law Parallel Speedup Analyzer",
+		"featured": false,
+		"startDate": "2025-01",
+		"endDate": "2025-01",
+		"category": "Compilers & Systems",
+		"stack": ["Python", "CUDA", "Multiprocessing", "Matplotlib"],
+		"summary": "Empirical systems benchmark contrasting theoretical Amdahl speedup curves against real CPU context-switching overhead and GPU kernel scaling.",
+		"overview": "Textbook speedup formulas ignore scheduler contention and synchronization tax. This benchmark instruments ten-million-element workloads across Python worker pools and CUDA kernels to measure exactly where theoretical curves diverge from hardware reality.",
+		"highlights": [
+			"Profiled speedup saturation and OS scheduling drag once worker counts exceed physical CPU cores.",
+			"Compared parallel fraction bottlenecks across CPU multiprocessing and CUDA GPU execution plots."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/Amdahls-Law"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "decision-trees-from-scratch",
+		"title": "CART Decision Tree Classifier & Regressor",
+		"featured": false,
+		"startDate": "2024-09",
+		"endDate": "2024-10",
+		"category": "Agentic AI & ML",
+		"stack": ["Python", "NumPy", "CART", "Machine Learning"],
+		"summary": "First-principles CART decision tree engine written in Python and NumPy with Gini, Entropy, and MSE splitting and zero black-box ML libraries.",
+		"overview": "Rebuilding Classification and Regression Trees from scratch clarifies the exact cost of threshold scanning, impurity reduction, and depth regularization without hiding behind framework wrappers.",
+		"highlights": [
+			"Built recursive binary splitters optimizing Gini Impurity and Entropy for classification alongside MSE minimization for continuous targets.",
+			"Exposed configurable depth caps and minimum leaf-size stopping criteria in clean vectorized NumPy."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/Decision-Trees"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "hexor",
+		"title": "Hexor: One-Time Pad Cipher Tool",
+		"featured": false,
+		"startDate": "2024-08",
+		"endDate": "2024-08",
+		"category": "Security & Cryptography",
+		"stack": ["Python", "One-Time Pad", "Cryptography"],
+		"summary": "Clean symmetric encryption CLI demonstrating Gilbert Vernam's information-theoretically secure One-Time Pad over CSPRNG keys and hex encoding.",
+		"overview": "Demonstrates why true random equal-length keystreams guarantee perfect secrecy when properly generated and never reused, packaging bitwise XOR encryption and hex serialization cleanly in Python.",
+		"highlights": [
+			"Generated uniform equal-length CSPRNG keystreams and reversible bitwise XOR ciphertext transformations.",
+			"Formatted binary ciphertext outputs safely as transport-friendly hexadecimal payloads."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/hexor"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "gen-ai-workshop",
+		"title": "Petrichor Generative AI & RAG Workshop",
+		"featured": false,
+		"startDate": "2025-09",
+		"endDate": "2025-11",
+		"category": "Agentic AI & ML",
+		"stack": ["Python", "Jupyter", "Embeddings", "RAG", "AI Agents"],
+		"summary": "Hands-on technical curriculum co-authored and taught at IIT Palakkad's Petrichor workshop demystifying embeddings, RAG pipelines, and tool-using agents.",
+		"overview": "Designed interactive workshops guiding undergraduate builders step-by-step from intuition behind vector embeddings and cosine similarity retrieval to grounded RAG chatbots and tool-calling agents.",
+		"highlights": [
+			"Co-authored progressive Jupyter labs taking participants from similarity search math to working RAG chatbots and agent loops.",
+			"Led live walkthroughs and debugging sessions for student attendees ahead of Petrichor."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/gen-ai-workshop"
+		},
+		"hasCaseStudy": false
+	},
+	{
+		"slug": "dual-copter",
+		"title": "DualCopter: Wi-Fi Telemetry & Flight Controller",
+		"featured": false,
+		"startDate": "2023-10",
+		"endDate": "2024-07",
+		"category": "Systems & Graphics",
+		"stack": ["Ionic", "Angular", "TypeScript", "Arduino", "ESP8266", "MPU6050"],
+		"summary": "End-to-end Wi-Fi drone control stack uniting a mobile flight controller interface, ESP8266 telemetry relay, and IMU-stabilized dual-rotor firmware.",
+		"overview": "Built across software and embedded hardware, DualCopter bridges a cross-platform mobile flight pad over local Wi-Fi to real-time gyroscope/accelerometer sensor fusion driving twin brushless motors and servos.",
+		"highlights": [
+			"Calibrated live IMU gyro and accelerometer offsets across thousands of startup samples to stabilize dual brushless motors and control servos.",
+			"Paired a Wi-Fi command server on ESP8266 hardware directly with an Ionic/Angular mobile controller app."
+		],
+		"links": {
+			"github": "https://github.com/k-srirama-srikar/DualCopter"
+		},
+		"hasCaseStudy": false
+	}
 ]

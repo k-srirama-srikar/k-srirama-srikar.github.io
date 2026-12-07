@@ -27,3 +27,6 @@ portfolio-docs/
 CLAUDE.md
 .gemini/
 .agents/
+
+# Local Resume LaTeX Sources (keep compiled static/resume.pdf tracked)
+/resume/

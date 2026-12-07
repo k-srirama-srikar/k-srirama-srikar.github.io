@@ -53,11 +53,14 @@ export interface Project {
 	stack: string[];
 	summary: string;
 	overview?: string;
+	problem?: string;
 	highlights: string[];
 	approach?: string;
+	results?: string[];
 	links: ProjectLinks;
 	hasCaseStudy: boolean;
 	category?: string;
+	illustration?: string;
 	stars?: number;
 }
 
@@ -112,4 +115,16 @@ export interface SocialLink {
 	label: string;
 	href: string;
 	icon: string;
+}
+
+export interface BlogPost {
+	slug: string;
+	title: string;
+	date: string;
+	summary: string;
+	tags: string[];
+	cover?: string;
+	published: boolean;
+	readingMinutes: number;
+	html: string;
 }

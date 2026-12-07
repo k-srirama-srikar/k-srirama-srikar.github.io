@@ -19,9 +19,7 @@
 		structuredData
 	}: Props = $props();
 
-	const jsonLdString = $derived(
-		structuredData ? JSON.stringify(structuredData) : null
-	);
+	const jsonLdString = $derived(structuredData ? JSON.stringify(structuredData) : null);
 </script>
 
 <svelte:head>
@@ -30,8 +28,14 @@
 	<meta name="keywords" content={keywords} />
 	<meta name="author" content="Kakaraparty Srirama Srikar" />
 	<meta name="creator" content="Kakaraparty Srirama Srikar" />
-	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+	<meta
+		name="robots"
+		content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+	/>
+	<meta
+		name="googlebot"
+		content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+	/>
 	<link rel="canonical" href={canonicalUrl} />
 
 	<!-- Open Graph / Social Media -->

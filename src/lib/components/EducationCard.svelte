@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import type { EducationEntry } from '$lib/types';
+	import type { EducationEntry } from '#lib/types.ts';
 
 	let { entry }: { entry: EducationEntry } = $props();
 
@@ -10,56 +10,48 @@
 	}
 </script>
 
-<div class="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-border)] shadow-xs hover:shadow-md transition-all">
-	<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+<article class="glass-card space-y-3 rounded-2xl p-4 sm:p-6">
+	<div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
 		<div class="flex items-start gap-3.5">
-			<!-- Institution Logo -->
-			<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-white border border-[var(--border-main)] flex items-center justify-center p-2 shadow-2xs">
+			<div
+				class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-main)] bg-white p-1.5"
+			>
 				{#if entry.logo}
-					<img src={entry.logo} alt={entry.institution} class="w-full h-full object-contain" />
+					<img src={entry.logo} alt={entry.institution} class="h-full w-full object-contain" />
 				{:else}
-					<Icon name="award" size={22} class="text-[var(--text-muted)]" />
+					<Icon name="award" size={16} class="text-[var(--text-muted)]" />
 				{/if}
 			</div>
-
 			<div>
-				<h3 class="text-sm sm:text-base font-semibold text-[var(--text-main)]">
+				<h3 class="text-base font-semibold text-[var(--text-main)]">
 					{entry.institution}
 				</h3>
-				<p class="text-xs sm:text-sm text-[var(--text-muted)] font-medium mt-0.5">
+				<p class="text-sm text-[var(--text-muted)]">
 					{entry.degree}
 				</p>
-				{#if entry.location}
-					<p class="text-xs text-[var(--text-faint)] font-mono mt-1 flex items-center gap-1">
-						<Icon name="map-pin" size={11} />
-						<span>{entry.location}</span>
-					</p>
-				{/if}
 			</div>
 		</div>
 
-		<!-- Date & GPA -->
-		<div class="flex sm:flex-col items-start sm:items-end justify-between sm:justify-start gap-2 shrink-0">
-			<span class="text-xs font-mono text-[var(--text-muted)] flex items-center gap-1">
-				<Icon name="calendar" size={12} />
-				<span>{formatDateRange(entry.startDate, entry.endDate)}</span>
-			</span>
+		<div class="shrink-0 font-mono text-xs text-[var(--text-faint)] tabular-nums sm:text-right">
+			<div>{formatDateRange(entry.startDate, entry.endDate)}</div>
 			{#if entry.gpa}
-				<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-medium text-[var(--text-main)] bg-[var(--bg-surface-subtle)] border border-[var(--border-main)]">
+				<div
+					class="mt-1 inline-block rounded-full border border-[var(--sage-border)] bg-[var(--sage-subtle)] px-2.5 py-0.5 font-medium text-[var(--sage)]"
+				>
 					{entry.gpa}
-				</span>
+				</div>
 			{/if}
 		</div>
 	</div>
 
 	{#if entry.highlights && entry.highlights.length > 0}
-		<ul class="mt-4 pt-3.5 border-t border-[var(--border-subtle)] space-y-2 text-xs sm:text-sm text-[var(--text-muted)] list-none">
+		<ul class="list-none space-y-1.5 text-sm leading-relaxed text-[var(--text-muted)] sm:pl-13">
 			{#each entry.highlights as highlight}
 				<li class="flex items-start gap-2.5">
-					<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-faint)] shrink-0"></span>
+					<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--sage)]"></span>
 					<span>{highlight}</span>
 				</li>
 			{/each}
 		</ul>
 	{/if}
-</div>
+</article>

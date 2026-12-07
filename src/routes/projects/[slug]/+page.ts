@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageLoad } from './$types';
-import type { Project } from '$lib/types';
-import rawProjects from '$lib/data/projects.json';
+import type { Project } from '#lib/types.ts';
+import rawProjects from '#lib/data/projects.json';
 
 const projects = rawProjects as Project[];
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import type { ExperienceEntry } from '$lib/types';
+	import type { ExperienceEntry } from '#lib/types.ts';
 
 	let { entry }: { entry: ExperienceEntry } = $props();
 
@@ -9,71 +9,74 @@
 			if (d === 'present') return 'Present';
 			const [y, m] = d.split('-');
 			if (!m) return y;
-			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+			const months = [
+				'Jan',
+				'Feb',
+				'Mar',
+				'Apr',
+				'May',
+				'Jun',
+				'Jul',
+				'Aug',
+				'Sep',
+				'Oct',
+				'Nov',
+				'Dec'
+			];
 			return `${months[parseInt(m, 10) - 1]} ${y}`;
 		};
 		return `${format(start)} - ${format(end)}`;
 	}
 </script>
 
-<div class="p-5 sm:p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-border)] shadow-xs hover:shadow-md transition-all">
-	<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
+<article class="glass-card space-y-4 rounded-3xl p-4 sm:p-7">
+	<div class="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-start">
 		<div class="flex items-start gap-3.5">
-			<!-- Company Logo -->
-			<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 bg-white border border-[var(--border-main)] flex items-center justify-center p-2 shadow-2xs">
+			<div
+				class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-main)] bg-white p-1.5"
+			>
 				{#if entry.logo}
-					<img src={entry.logo} alt={entry.company} class="w-full h-full object-contain" />
+					<img src={entry.logo} alt={entry.company} class="h-full w-full object-contain" />
 				{:else}
-					<Icon name="terminal" size={22} class="text-[var(--text-muted)]" />
+					<Icon name="terminal" size={16} class="text-[var(--text-muted)]" />
 				{/if}
 			</div>
-
 			<div>
-				<!-- Primary Prominence: Company Name (no hyperlink) -->
-				<h3 class="text-base sm:text-lg font-semibold text-[var(--text-main)]">
+				<h3 class="text-base font-semibold text-[var(--text-main)] sm:text-lg">
 					{entry.company}
 				</h3>
-				<!-- Role Underneath -->
-				<p class="text-sm sm:text-base text-[var(--accent)] font-medium mt-0.5">
+				<p class="text-sm font-medium text-[var(--accent)]">
 					{entry.title}
 				</p>
-				{#if entry.location}
-					<p class="text-xs text-[var(--text-faint)] font-mono mt-1 flex items-center gap-1">
-						<Icon name="map-pin" size={11} />
-						<span>{entry.location}</span>
-					</p>
-				{/if}
 			</div>
 		</div>
 
-		<!-- Date -->
-		<div class="sm:text-right shrink-0">
-			<span class="text-xs font-mono text-[var(--text-muted)] flex items-center gap-1">
-				<Icon name="calendar" size={12} />
-				<span>{formatDateRange(entry.startDate, entry.endDate)}</span>
-			</span>
+		<div class="shrink-0 font-mono text-xs text-[var(--text-faint)] tabular-nums sm:text-right">
+			<div class="glass-pill inline-block rounded-full px-2.5 py-0.5 text-[var(--text-muted)]">
+				{formatDateRange(entry.startDate, entry.endDate)}
+			</div>
+			{#if entry.location}
+				<div class="mt-1">{entry.location}</div>
+			{/if}
 		</div>
 	</div>
 
-	<!-- Bullets -->
-	<ul class="mt-5 space-y-3 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed list-none">
+	<ul class="list-none space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
 		{#each entry.bullets as bullet}
-			<li class="flex items-start gap-2.5">
-				<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-faint)] shrink-0"></span>
+			<li class="flex items-start gap-3">
+				<span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--coral)]"></span>
 				<span>{bullet}</span>
 			</li>
 		{/each}
 	</ul>
 
-	<!-- Tech Tags -->
 	{#if entry.skills && entry.skills.length > 0}
-		<div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-1.5">
-			<span class="text-xs font-mono text-[var(--text-faint)] uppercase tracking-wider mr-1">Stack:</span>
+		<div class="flex flex-wrap items-center gap-1.5 pt-1">
 			{#each entry.skills as skill}
-				<span class="px-2 py-0.5 rounded-md text-xs font-mono font-medium text-[var(--text-muted)] bg-[var(--bg-surface-subtle)] border border-[var(--border-main)]">
+				<span class="linear-chip rounded-full px-2.5 py-0.5 font-mono text-xs">
 					{skill}
 				</span>
 			{/each}
 		</div>
 	{/if}
-</div>
+</article>

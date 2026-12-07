@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <pattern id="dots-ba" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D9CFC0" />
+    </pattern>
+    <marker id="arrow-ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1F1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect width="640" height="320" rx="22" fill="#F8F3EA" />
+  <rect width="640" height="320" rx="22" fill="url(#dots-ba)" opacity="0.7" />
+  <rect x="44" y="64" width="242" height="196" rx="16" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="1.8" />
+  <text x="64" y="92" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#D4653F">STATEFUL GRAPH</text>
+  <rect x="64" y="110" width="90" height="36" rx="18" fill="#FCE9E1" stroke="#D4653F" stroke-width="1.5" />
+  <text x="109" y="132" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B54925">Ask</text>
+  <rect x="176" y="110" width="90" height="36" rx="18" fill="#DCE5DF" stroke="#2A856E" stroke-width="1.5" />
+  <text x="221" y="132" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1F5F4E">Score</text>
+  <rect x="116" y="184" width="102" height="36" rx="18" fill="#E3E5F6" stroke="#4B59C8" stroke-width="1.5" />
+  <text x="167" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#3944A5">Checkpoint</text>
+  <path d="M156 128 L172 128" stroke="#1F1D1B" stroke-width="1.6" marker-end="url(#arrow-ba)" />
+  <path d="M221 148 C221 170, 200 180, 196 183" stroke="#1F1D1B" stroke-width="1.6" marker-end="url(#arrow-ba)" />
+
+  <rect x="356" y="64" width="242" height="196" rx="16" fill="#E3E5F6" />
+  <rect x="350" y="58" width="242" height="196" rx="16" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="1.8" />
+  <text x="370" y="88" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#4B59C8">MCP STDIO TOOLS</text>
+  <rect x="370" y="106" width="202" height="36" rx="10" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.3" />
+  <text x="471" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#1F1D1B">parse_resume_context()</text>
+  <rect x="370" y="152" width="202" height="36" rx="10" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.3" />
+  <text x="471" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#1F1D1B">score_with_rubric(1..5)</text>
+  <rect x="370" y="198" width="202" height="36" rx="10" fill="#DCE5DF" stroke="#2A856E" stroke-width="1.3" />
+  <text x="471" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#1F5F4E">load_agent_skill(role)</text>
+
+  <path d="M292 158 L345 158" stroke="#4B59C8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-ba)" />
+  <text x="319" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#4B59C8">JSON-RPC</text>
+</svg>

@@ -1,10 +1,10 @@
 {
-  "fullName": "Kakaraparty Srirama Srikar",
-  "displayName": "Kakaraparty Srirama Srikar",
-  "positioningLine": "Software Engineer. B.Tech Data Science & Engineering undergraduate at IIT Palakkad. Incoming Data Engineer @ Texas Instruments. Experienced in architecting high-throughput data infrastructure, optimizing compilers, systems programming, and distributed backend services. Active competitive programmer (ICPC Regionalist, LeetCode Knight, Codeforces Specialist).",
-  "email": "ksriramasrikar@gmail.com",
-  "location": "Visakhapatnam, India",
-  "currentStatus": "B.Tech in Data Science & Engineering, IIT Palakkad",
-  "resumeUrl": "https://drive.google.com/file/d/1WQX3zoaMvwEuLYoIRMm44-qL7yjSt69R/view?usp=sharing",
-  "avatar": "/images/c2img.png"
+	"fullName": "Kakaraparty Srirama Srikar",
+	"displayName": "Kakaraparty Srirama Srikar",
+	"positioningLine": "B.Tech. Data Science and Engineering undergraduate at IIT Palakkad and Incoming Data Engineer at Texas Instruments. Focused on agentic AI, distributed systems, compilers, and backend engineering.",
+	"email": "ksriramasrikar@gmail.com",
+	"location": "Visakhapatnam, India",
+	"currentStatus": "B.Tech. in Data Science and Engineering, IIT Palakkad",
+	"resumeUrl": "/resume.pdf",
+	"avatar": "/images/c2img.png"
 }

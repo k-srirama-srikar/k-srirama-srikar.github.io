@@ -1,5 +1,9 @@
 <script lang="ts">
-	let { name, size = 18, class: className = '' }: { name: string; size?: number; class?: string } = $props();
+	let {
+		name,
+		size = 18,
+		class: className = ''
+	}: { name: string; size?: number; class?: string } = $props();
 </script>
 
 <svg
@@ -75,16 +79,32 @@
 		<path d="m6 6 12 12" />
 	{:else if name === 'codeforces'}
 		<!-- Codeforces 3 bar icon -->
-		<path d="M4.5 7.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-3 0V9a1.5 1.5 0 0 1 1.5-1.5Z" fill="currentColor" stroke="none"/>
-		<path d="M12 3.5a1.5 1.5 0 0 1 1.5 1.5v11.5a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5Z" fill="currentColor" stroke="none"/>
-		<path d="M19.5 11.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-3 0V13a1.5 1.5 0 0 1 1.5-1.5Z" fill="currentColor" stroke="none"/>
+		<path
+			d="M4.5 7.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-3 0V9a1.5 1.5 0 0 1 1.5-1.5Z"
+			fill="currentColor"
+			stroke="none"
+		/>
+		<path
+			d="M12 3.5a1.5 1.5 0 0 1 1.5 1.5v11.5a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5Z"
+			fill="currentColor"
+			stroke="none"
+		/>
+		<path
+			d="M19.5 11.5a1.5 1.5 0 0 1 1.5 1.5v3.5a1.5 1.5 0 0 1-3 0V13a1.5 1.5 0 0 1 1.5-1.5Z"
+			fill="currentColor"
+			stroke="none"
+		/>
 	{:else if name === 'leetcode'}
 		<!-- LeetCode brackets/curly icon -->
-		<path d="M16.1 4.5a1.5 1.5 0 0 1 2.12 0l1.28 1.28a1.5 1.5 0 0 1 0 2.12l-7.78 7.78a2.5 2.5 0 0 1-3.54 0L4.5 12.0a2.5 2.5 0 0 1 0-3.54l3.68-3.68a1.5 1.5 0 0 1 2.12 2.12L7.33 9.87a.5.5 0 0 0 0 .71l2.97 2.97a.5.5 0 0 0 .71 0l6.37-6.37a1.5 1.5 0 0 1 .72-.68Z" fill="currentColor" stroke="none"/>
-		<line x1="8" y1="18" x2="16" y2="18" stroke-width="2.5"/>
+		<path
+			d="M16.1 4.5a1.5 1.5 0 0 1 2.12 0l1.28 1.28a1.5 1.5 0 0 1 0 2.12l-7.78 7.78a2.5 2.5 0 0 1-3.54 0L4.5 12.0a2.5 2.5 0 0 1 0-3.54l3.68-3.68a1.5 1.5 0 0 1 2.12 2.12L7.33 9.87a.5.5 0 0 0 0 .71l2.97 2.97a.5.5 0 0 0 .71 0l6.37-6.37a1.5 1.5 0 0 1 .72-.68Z"
+			fill="currentColor"
+			stroke="none"
+		/>
+		<line x1="8" y1="18" x2="16" y2="18" stroke-width="2.5" />
 	{:else if name === 'atcoder'}
 		<!-- AtCoder geometric A shape -->
-		<path d="M12 3 L3 19 L8 19 L12 11 L16 19 L21 19 Z" fill="currentColor" stroke="none"/>
+		<path d="M12 3 L3 19 L8 19 L12 11 L16 19 L21 19 Z" fill="currentColor" stroke="none" />
 	{:else if name === 'terminal'}
 		<polyline points="4 17 10 11 4 5" />
 		<line x1="12" x2="20" y1="19" y2="19" />
@@ -118,7 +138,12 @@
 		<path d="M22 21v-2a4 4 0 0 0-3-3.87" />
 		<path d="M16 3.13a4 4 0 0 1 0 7.75" />
 	{:else if name === 'sparkles'}
-		<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+		<path
+			d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+		/>
+	{:else if name === 'search'}
+		<circle cx="11" cy="11" r="8" />
+		<path d="m21 21-4.3-4.3" />
 	{:else}
 		<circle cx="12" cy="12" r="10" />
 	{/if}

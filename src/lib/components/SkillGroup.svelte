@@ -1,25 +1,24 @@
 <script lang="ts">
-	import type { SkillGroup as SkillGroupType } from '$lib/types';
-	import { getSkillBadge } from '$lib/badges';
+	import type { SkillGroup as SkillGroupType } from '#lib/types.ts';
+	import { getSkillBadge } from '#lib/badges.ts';
 
 	let { group }: { group: SkillGroupType } = $props();
 </script>
 
-<div class="p-4 sm:p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-border)] transition-all shadow-xs">
-	<h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-faint)] mb-3">
+<div
+	class="glass-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:gap-6 sm:px-5"
+>
+	<h3
+		class="shrink-0 font-mono text-xs font-medium tracking-wider text-[var(--coral)] uppercase sm:w-52"
+	>
 		{group.label}
 	</h3>
-	<div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+	<div class="flex flex-1 flex-wrap items-center gap-2">
 		{#each group.items as item}
 			{@const badge = getSkillBadge(item)}
 			{#if badge}
-				<div class="inline-block transition-transform hover:-translate-y-0.5 hover:opacity-95">
-					<img
-						src={badge.url}
-						alt={badge.alt}
-						class="h-7 w-auto object-contain rounded-xs shadow-2xs"
-						loading="lazy"
-					/>
+				<div class="inline-block transition-transform hover:-translate-y-0.5">
+					<img src={badge.url} alt={badge.alt} class="h-7 w-auto rounded-md object-contain" />
 				</div>
 			{/if}
 		{/each}

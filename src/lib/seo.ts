@@ -1,5 +1,5 @@
-import profileData from '$lib/data/profile.json';
-import socialsData from '$lib/data/socials.json';
+import profileData from '#lib/data/profile.json';
+import socialsData from '#lib/data/socials.json';
 
 export const SITE_URL = 'https://sriramasrikar.dev';
 export const GITHUB_IO_URL = 'https://k-srirama-srikar.github.io';
@@ -70,12 +70,9 @@ export const websiteSchema = {
 	'@id': `${SITE_URL}/#website`,
 	url: `${SITE_URL}/`,
 	name: 'Kakaraparty Srirama Srikar · Portfolio',
-	alternateName: [
-		'Srirama Srikar Portfolio',
-		'Srikar IIT Palakkad',
-		'k-srirama-srikar.github.io'
-	],
-	description: 'Official portfolio and software engineering projects of Kakaraparty Srirama Srikar.',
+	alternateName: ['Srirama Srikar Portfolio', 'Srikar IIT Palakkad', 'k-srirama-srikar.github.io'],
+	description:
+		'Official portfolio and software engineering projects of Kakaraparty Srirama Srikar.',
 	author: {
 		'@id': `${SITE_URL}/#person`
 	},

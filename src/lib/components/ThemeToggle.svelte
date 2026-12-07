@@ -2,17 +2,10 @@
 	import { onMount } from 'svelte';
 	import Icon from './Icon.svelte';
 
-	let isDark = $state(false);
+	let isDark = $state(true);
 
 	onMount(() => {
-		const stored = localStorage.getItem('theme');
-		if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-			isDark = true;
-			document.documentElement.classList.add('dark');
-		} else {
-			isDark = false;
-			document.documentElement.classList.remove('dark');
-		}
+		isDark = document.documentElement.classList.contains('dark');
 	});
 
 	function toggleTheme() {
@@ -30,13 +23,13 @@
 <button
 	type="button"
 	onclick={toggleTheme}
-	class="inline-flex items-center justify-center p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-main)] transition-colors focus-visible:ring-2"
+	class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)]"
 	aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
 	title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
 >
 	{#if isDark}
-		<Icon name="sun" size={18} />
+		<Icon name="sun" size={15} />
 	{:else}
-		<Icon name="moon" size={18} />
+		<Icon name="moon" size={15} />
 	{/if}
 </button>

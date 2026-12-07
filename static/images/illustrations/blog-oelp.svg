@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <pattern id="dots-bo" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D9CFC0" />
+    </pattern>
+    <marker id="arrow-bo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1F1D1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect width="640" height="320" rx="22" fill="#F8F3EA" />
+  <rect width="640" height="320" rx="22" fill="url(#dots-bo)" opacity="0.7" />
+  <rect x="44" y="54" width="150" height="208" rx="16" fill="#FCE9E1" />
+  <rect x="38" y="48" width="150" height="208" rx="16" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="1.8" />
+  <text x="58" y="78" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#D4653F">REACT 19 UI</text>
+  <rect x="56" y="96" width="114" height="28" rx="8" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.2" />
+  <text x="113" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#1F1D1B">16 Role Pages</text>
+  <rect x="56" y="136" width="114" height="28" rx="8" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.2" />
+  <text x="113" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#1F1D1B">MPR + Outbox</text>
+  <rect x="56" y="176" width="114" height="28" rx="8" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.2" />
+  <text x="113" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#1F1D1B">Coord Analytics</text>
+
+  <rect x="242" y="54" width="170" height="208" rx="16" fill="#DCE5DF" />
+  <rect x="236" y="48" width="170" height="208" rx="16" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="1.8" />
+  <text x="256" y="78" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#2A856E">FASTAPI + SQL</text>
+  <rect x="254" y="96" width="134" height="36" rx="10" fill="#EBF4F0" stroke="#2A856E" stroke-width="1.3" />
+  <text x="321" y="118" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1F5F4E">21 API Routers</text>
+  <rect x="254" y="144" width="134" height="36" rx="10" fill="#FAF7F2" stroke="#1F1D1B" stroke-width="1.3" />
+  <text x="321" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1F1D1B">26 Services</text>
+  <rect x="254" y="192" width="134" height="36" rx="10" fill="#E3E5F6" stroke="#4B59C8" stroke-width="1.3" />
+  <text x="321" y="214" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3944A5">28 ORM Models</text>
+
+  <rect x="460" y="54" width="144" height="208" rx="16" fill="#E3E5F6" />
+  <rect x="454" y="48" width="144" height="208" rx="16" fill="#FFFFFF" stroke="#1F1D1B" stroke-width="1.8" />
+  <text x="472" y="78" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#4B59C8">WORKSPACE</text>
+  <circle cx="526" cy="118" r="18" fill="#FCE9E1" stroke="#D4653F" stroke-width="1.5" />
+  <text x="526" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#B54925">Chat</text>
+  <circle cx="526" cy="166" r="18" fill="#DCE5DF" stroke="#2A856E" stroke-width="1.5" />
+  <text x="526" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#1F5F4E">Drive</text>
+  <circle cx="526" cy="214" r="18" fill="#E3E5F6" stroke="#4B59C8" stroke-width="1.5" />
+  <text x="526" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#3944A5">Mail</text>
+
+  <path d="M192 150 L232 150" stroke="#1F1D1B" stroke-width="1.8" marker-end="url(#arrow-bo)" />
+  <path d="M410 150 L450 150" stroke="#1F1D1B" stroke-width="1.8" marker-end="url(#arrow-bo)" />
+</svg>

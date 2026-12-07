@@ -5,10 +5,30 @@
 		<link rel="icon" type="image/png" href="/images/c2img.png" />
 		<link rel="apple-touch-icon" href="/images/c2img.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
-		<meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
 		<meta name="color-scheme" content="dark light" />
 		<meta name="format-detection" content="telephone=no" />
+
+		<!-- Prevent dark/light mode & palette flash before hydration -->
+		<script>
+			(function () {
+				try {
+					var stored = localStorage.getItem('theme');
+					var isDark = stored ? stored === 'dark' : true;
+					if (isDark) {
+						document.documentElement.classList.add('dark');
+					} else {
+						document.documentElement.classList.remove('dark');
+					}
+					var palette = localStorage.getItem('palette') || 'cyan';
+					document.documentElement.dataset.palette = palette;
+				} catch (e) {
+					document.documentElement.classList.add('dark');
+					document.documentElement.dataset.palette = 'cyan';
+				}
+			})();
+		</script>
 
 		<!-- Google Search Console Verification -->
 		<meta name="google-site-verification" content="xD-yqQ1SFI5FVkcJLQoW3l3f2EjIEEFfCDvy_Qka3T0" />

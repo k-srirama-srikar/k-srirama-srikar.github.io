@@ -1,76 +1,71 @@
 [
-  {
-    "id": "languages",
-    "label": "Programming Languages",
-    "items": [
-      "C++",
-      "C",
-      "Python",
-      "Go",
-      "C#",
-      "OCaml",
-      "TypeScript",
-      "JavaScript",
-      "SQL",
-      "Scala"
-    ]
-  },
-  {
-    "id": "agentic-ai",
-    "label": "Agentic AI",
-    "items": [
-      "LangGraph",
-      "Model Context Protocol (MCP)",
-      "Multi-Agent Orchestration",
-      "Google ADK",
-      "LangChain",
-      "Agent Skills",
-      "RAG",
-      "ChromaDB",
-      "Elastic"
-    ]
-  },
-  {
-    "id": "systems-data",
-    "label": "Data Infrastructure & Systems",
-    "items": [
-      "Apache Spark",
-      "PySpark",
-      "Apache Iceberg",
-      "Apache Kafka",
-      "PostgreSQL",
-      "MongoDB",
-      "Apache Airflow",
-      "Apache Hudi"
-    ]
-  },
-  {
-    "id": "web-backend",
-    "label": "Frameworks",
-    "items": [
-      ".NET",
-      "Django",
-      "FastAPI",
-      "Svelte",
-      "React",
-      "Node.js",
-      "Flask"
-    ]
-  },
-  {
-    "id": "tools-devops",
-    "label": "Developer Tools & Systems",
-    "items": [
-      "Linux",
-      "Docker",
-      "Kubernetes",
-      "Git",
-      "CMake",
-      "Dune",
-      "Jenkins",
-      "CI/CD",
-      "Postman",
-      "Bash"
-    ]
-  }
+	{
+		"id": "languages",
+		"label": "Programming Languages",
+		"items": [
+			"C++",
+			"Python",
+			"OCaml",
+			"SQL",
+			"Go",
+			"C#",
+			"Rust",
+			"CUDA",
+			"TypeScript",
+			"JavaScript",
+			"C",
+			"Scala"
+		]
+	},
+	{
+		"id": "agentic-ai",
+		"label": "AI & Agentic Systems",
+		"items": [
+			"LangGraph",
+			"LangChain",
+			"Model Context Protocol (MCP)",
+			"Agent Skills",
+			"Google Gemini",
+			"Google ADK",
+			"PyTorch",
+			"RAG",
+			"ChromaDB",
+			"Elastic"
+		]
+	},
+	{
+		"id": "systems-data",
+		"label": "Systems & Distributed Data",
+		"items": [
+			"Apache Spark",
+			"PySpark",
+			"Apache Iceberg",
+			"Apache Kafka",
+			"Apache Airflow",
+			"Kubernetes",
+			"Docker",
+			"Apache Hudi"
+		]
+	},
+	{
+		"id": "web-backend",
+		"label": "Web, Backend & Databases",
+		"items": [
+			"ReactJS",
+			"Svelte",
+			"Django",
+			"FastAPI",
+			"Flask",
+			"Go Fiber",
+			".NET",
+			"PostgreSQL",
+			"PostGIS",
+			"MongoDB"
+		]
+	},
+	{
+		"id": "tools-devops",
+		"label": "Developer Tools & Infrastructure",
+		"items": ["Git", "Linux", "CMake", "Dune", "Jenkins", "Postman", "CI/CD", "Bash"]
+	}
 ]

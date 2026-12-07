@@ -1,41 +1,190 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import type { Project } from '$lib/types';
+	import type { Project } from '#lib/types.ts';
 
-	let { project, variant = 'featured' }: { project: Project; variant?: 'featured' | 'compact' } = $props();
+	let { project, variant = 'featured' }: { project: Project; variant?: 'featured' | 'compact' } =
+		$props();
+
+	function formatPeriod(start: string, end: string): string {
+		if (!start) return '';
+		const fmt = (d: string) => {
+			if (d === 'present') return 'Present';
+			const [y, m] = d.split('-');
+			if (!m) return y;
+			const months = [
+				'Jan',
+				'Feb',
+				'Mar',
+				'Apr',
+				'May',
+				'Jun',
+				'Jul',
+				'Aug',
+				'Sep',
+				'Oct',
+				'Nov',
+				'Dec'
+			];
+			return `${months[parseInt(m, 10) - 1]} ${y}`;
+		};
+		if (!end || start === end) return fmt(start);
+		return `${fmt(start)} - ${fmt(end)}`;
+	}
+
+	function categoryStyle(category?: string): string {
+		const cat = (category ?? '').toLowerCase();
+		if (cat.includes('ai') || cat.includes('ml')) {
+			return 'border-[var(--coral-border)] bg-[var(--coral-subtle)] text-[var(--coral)]';
+		}
+		if (cat.includes('compiler') || cat.includes('security')) {
+			return 'border-[var(--sage-border)] bg-[var(--sage-subtle)] text-[var(--sage)]';
+		}
+		if (cat.includes('system') || cat.includes('graphics') || cat.includes('backend')) {
+			return 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--accent)]';
+		}
+		return 'border-[var(--amber-border)] bg-[var(--amber-subtle)] text-[var(--amber)]';
+	}
 </script>
 
 {#if variant === 'featured'}
-	<div class="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-border)] shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
-		<div>
-			<!-- Category & Links Header -->
-			<div class="flex items-center justify-between gap-2 mb-2.5">
-				{#if project.category}
-					<span class="text-xs font-mono text-[var(--text-faint)] font-medium uppercase tracking-wider">
-						{project.category}
+	<!-- Spotlight Card with Editorial Illustration -->
+	<article
+		class="glass-card glass-card-interactive group overflow-hidden rounded-3xl p-4 hover:-translate-y-0.5 sm:p-6"
+	>
+		<div class="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+			<div class="space-y-3 {project.illustration ? 'md:col-span-7' : 'md:col-span-12'}">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					{#if project.category}
+						<span
+							class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium {categoryStyle(
+								project.category
+							)}"
+						>
+							{project.category}
+						</span>
+					{/if}
+					<span class="font-mono text-xs text-[var(--text-faint)] tabular-nums">
+						{formatPeriod(project.startDate, project.endDate)}
 					</span>
-				{/if}
+				</div>
 
-				<div class="flex items-center gap-1.5">
+				<h3 class="text-lg font-semibold text-[var(--text-main)] sm:text-xl">
+					{#if project.hasCaseStudy}
+						<a href="/projects/{project.slug}" class="editorial-link">
+							{project.title}
+						</a>
+					{:else if project.links.github}
+						<a
+							href={project.links.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="editorial-link"
+						>
+							{project.title}
+						</a>
+					{:else}
+						{project.title}
+					{/if}
+				</h3>
+
+				<p class="text-sm leading-relaxed text-[var(--text-muted)]">
+					{project.summary}
+				</p>
+
+				<div class="flex flex-wrap items-center gap-1.5 pt-1">
+					{#each project.stack.slice(0, 5) as tech}
+						<span class="linear-chip rounded-full px-2.5 py-0.5 font-mono text-[11px]">
+							{tech}
+						</span>
+					{/each}
+				</div>
+
+				<div class="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium">
+					{#if project.hasCaseStudy}
+						<a
+							href="/projects/{project.slug}"
+							class="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary-subtle)] px-3.5 py-1.5 text-[var(--primary)] transition-colors hover:bg-[var(--primary-btn)] hover:text-white"
+						>
+							<span>Case Study</span>
+							<Icon name="arrow-right" size={12} />
+						</a>
+					{/if}
 					{#if project.links.github}
 						<a
 							href={project.links.github}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-hover)] transition-colors"
-							aria-label="View source on GitHub"
-							title="View source on GitHub"
+							class="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[var(--text-muted)] hover:text-[var(--text-main)]"
 						>
-							<Icon name="github" size={16} />
+							<Icon name="github" size={13} />
+							<span>GitHub</span>
 						</a>
 					{/if}
 				</div>
 			</div>
 
-			<!-- Project Title -->
-			<h3 class="text-base sm:text-lg font-semibold text-[var(--text-main)] group-hover:text-[var(--accent)] transition-colors">
+			{#if project.illustration}
+				<div class="md:col-span-5">
+					<a
+						href={project.hasCaseStudy ? `/projects/${project.slug}` : project.links.github || '#'}
+						class="block overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#F8F3EA] p-1.5 transition-transform duration-300 group-hover:scale-[1.015]"
+						tabindex="-1"
+					>
+						<img
+							src={project.illustration}
+							alt="{project.title} architecture diagram"
+							class="h-auto w-full rounded-xl object-cover"
+						/>
+					</a>
+				</div>
+			{/if}
+		</div>
+	</article>
+{:else}
+	<!-- Compact Curved Index Card for /projects -->
+	<article
+		class="glass-card glass-card-interactive flex flex-col justify-between rounded-2xl p-4 hover:-translate-y-0.5 sm:p-5"
+	>
+		<div>
+			<div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+				{#if project.category}
+					<span
+						class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium {categoryStyle(
+							project.category
+						)}"
+					>
+						{project.category}
+					</span>
+				{/if}
+
+				<div class="flex shrink-0 items-center gap-2">
+					{#if project.featured}
+						<span
+							class="rounded-full bg-[var(--amber-subtle)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--amber)]"
+						>
+							Spotlight
+						</span>
+					{/if}
+					{#if project.startDate}
+						<span class="font-mono text-xs text-[var(--text-faint)] tabular-nums">
+							{formatPeriod(project.startDate, project.endDate)}
+						</span>
+					{/if}
+				</div>
+			</div>
+
+			<h3 class="text-base font-semibold text-[var(--text-main)] sm:text-lg">
 				{#if project.hasCaseStudy}
-					<a href="/projects/{project.slug}" target="_blank" rel="noopener noreferrer" class="hover:underline">
+					<a href="/projects/{project.slug}" class="editorial-link">
+						{project.title}
+					</a>
+				{:else if project.links.github}
+					<a
+						href={project.links.github}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="editorial-link"
+					>
 						{project.title}
 					</a>
 				{:else}
@@ -43,115 +192,56 @@
 				{/if}
 			</h3>
 
-			<!-- Summary -->
-			<p class="mt-2.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+			<p class="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">
 				{project.summary}
 			</p>
+		</div>
 
-			<!-- Stack Chips -->
-			<div class="mt-4 flex flex-wrap items-center gap-1.5">
-				{#each project.stack as tech}
-					<span class="px-2 py-0.5 rounded-md text-xs font-mono font-medium text-[var(--text-muted)] bg-[var(--bg-surface-subtle)] border border-[var(--border-main)]">
+		<div class="mt-4 border-t border-[var(--border-subtle)] pt-3">
+			<div class="flex flex-wrap gap-1.5">
+				{#each project.stack.slice(0, 5) as tech}
+					<span class="linear-chip rounded-full px-2.5 py-0.5 font-mono text-xs">
 						{tech}
 					</span>
 				{/each}
 			</div>
-		</div>
 
-		<!-- Footer Actions -->
-		<div class="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-			{#if project.hasCaseStudy}
-				<a
-					href="/projects/{project.slug}"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
-				>
-					<span>Overview</span>
-					<Icon name="external-link" size={12} />
-				</a>
-			{/if}
-
-			{#if project.links.github}
-				<a
-					href={project.links.github}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
-				>
-					<Icon name="github" size={13} />
-					<span>Source Code</span>
-				</a>
-			{:else if project.links.note}
-				<span class="text-xs font-mono text-[var(--text-faint)] italic">
-					{project.links.note}
-				</span>
-			{/if}
-		</div>
-	</div>
-{:else}
-	<!-- Compact Grid Card -->
-	<div class="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-border)] shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between group">
-		<div>
-			<div class="flex items-center justify-between gap-2 mb-2">
-				{#if project.category}
-					<span class="text-xs font-mono text-[var(--text-faint)] uppercase tracking-wider font-medium">
-						{project.category}
-					</span>
+			<div class="mt-3 flex items-center gap-4 text-xs font-medium">
+				{#if project.hasCaseStudy}
+					<a
+						href="/projects/{project.slug}"
+						class="editorial-link inline-flex items-center gap-1 text-[var(--coral)]"
+					>
+						<span>Case Study</span>
+						<Icon name="arrow-right" size={12} />
+					</a>
 				{/if}
-
 				{#if project.links.github}
 					<a
 						href={project.links.github}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-[var(--text-muted)] hover:text-[var(--text-main)]"
-						aria-label="GitHub repo"
+						class="inline-flex items-center gap-1 text-[var(--text-faint)] transition-colors hover:text-[var(--text-main)]"
 					>
-						<Icon name="github" size={15} />
+						<Icon name="github" size={13} />
+						<span>GitHub</span>
 					</a>
 				{/if}
-			</div>
-
-			<h4 class="text-sm sm:text-base font-semibold text-[var(--text-main)] group-hover:text-[var(--accent)] transition-colors">
-				{#if project.hasCaseStudy}
-					<a href="/projects/{project.slug}" target="_blank" rel="noopener noreferrer">
-						{project.title}
+				{#if project.links.demo}
+					<a
+						href={project.links.demo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1 text-[var(--text-faint)] transition-colors hover:text-[var(--text-main)]"
+					>
+						<Icon name="external-link" size={12} />
+						<span>Demo</span>
 					</a>
-				{:else if project.links.github}
-					<a href={project.links.github} target="_blank" rel="noopener noreferrer">
-						{project.title}
-					</a>
-				{:else}
-					{project.title}
 				{/if}
-			</h4>
-
-			<p class="mt-2 text-xs sm:text-sm text-[var(--text-muted)] line-clamp-3 leading-relaxed">
-				{project.summary}
-			</p>
-		</div>
-
-		<div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
-			<div class="flex flex-wrap gap-1">
-				{#each project.stack.slice(0, 3) as tech}
-					<span class="px-2 py-0.5 rounded text-[11px] font-mono text-[var(--text-muted)] bg-[var(--bg-surface-subtle)]">
-						{tech}
-					</span>
-				{/each}
+				{#if project.links.note}
+					<span class="font-mono text-xs text-[var(--text-faint)]">{project.links.note}</span>
+				{/if}
 			</div>
-
-			{#if project.hasCaseStudy}
-				<a
-					href="/projects/{project.slug}"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="text-xs font-medium text-[var(--accent)] hover:underline inline-flex items-center gap-1 shrink-0"
-				>
-					<span>Overview</span>
-					<Icon name="external-link" size={11} />
-				</a>
-			{/if}
 		</div>
-	</div>
+	</article>
 {/if}

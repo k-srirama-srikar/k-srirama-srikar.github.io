@@ -1,25 +1,25 @@
 [
-  {
-    "id": "yacc",
-    "org": "Yet Another Coding Club (YACC)",
-    "description": "Official competitive programming and developer community at IIT Palakkad, driving algorithmic workshops, technical mentorship, and institute-wide coding competitions.",
-    "logo": "/images/clubs/yacc.svg",
-    "roles": [
-      {
-        "role": "Head",
-        "startDate": "2026-04",
-        "endDate": "present"
-      },
-      {
-        "role": "Associate",
-        "startDate": "2024-04",
-        "endDate": "2026-03"
-      }
-    ],
-    "highlights": [
-      "Conducted workshops and bootcamps for IIT Palakkad's student community.",
-      "Curated advanced problem sets and delivered technical lectures on dsa, dbms, os, systems design and other topics for internship preparation.",
-      "Developed and maintain YACC's online presence, including the website and other platforms."
-    ]
-  }
+	{
+		"id": "yacc",
+		"org": "Yet Another Coding Club (YACC)",
+		"description": "Official programming and developer community at IIT Palakkad; organizes workshops, contests, and hackathons across Competitive Programming, Web Development, and Game Development.",
+		"logo": "/images/clubs/yacc.svg",
+		"roles": [
+			{
+				"role": "Head",
+				"startDate": "2026-04",
+				"endDate": "present"
+			},
+			{
+				"role": "Associate",
+				"startDate": "2024-04",
+				"endDate": "2026-03"
+			}
+		],
+		"highlights": [
+			"Lead institute-wide workshops, algorithmic contests, and hackathons spanning Competitive Programming, Web Development, and Game Development.",
+			"Curated advanced problem sets and delivered technical sessions on DSA, DBMS, OS, and systems design for internship and placement preparation.",
+			"Developed and maintain YACC's online presence, web platforms, and community resources."
+		]
+	}
 ]

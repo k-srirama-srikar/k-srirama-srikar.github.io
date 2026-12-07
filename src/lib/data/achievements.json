@@ -1,32 +1,35 @@
 [
-  {
-    "id": "icpc-amritapuri-2025",
-    "label": "ICPC Amritapuri Regionals 2025",
-    "value": "Rank 139 / 309 teams",
-    "detail": "ICPC Regionalist (ID: FME2AJYZ4PU7)"
-  },
-  {
-    "id": "codeforces-rating",
-    "label": "Codeforces",
-    "value": "Specialist (Max 1471)",
-    "href": "https://codeforces.com/profile/little_ghost"
-  },
-  {
-    "id": "leetcode-rating",
-    "label": "LeetCode",
-    "value": "Knight (Rating 1917, 500+ Solved)",
-    "href": "https://leetcode.com/k_srirama_srikar"
-  },
-  {
-    "id": "jee-advanced-2023",
-    "label": "JEE Advanced 2023",
-    "value": "AIR 5,609 / 180,000+",
-    "detail": "Top 3 percentile nationwide"
-  },
-  {
-    "id": "jee-main-2023",
-    "label": "JEE Main 2023",
-    "value": "AIR 5,996 / 1,100,000+",
-    "detail": "Top 0.5% nationwide (99.49 percentile)"
-  }
+	{
+		"id": "icpc-amritapuri-2025",
+		"label": "ICPC Amritapuri Regionals 2025",
+		"value": "Rank 139 / 309 teams",
+		"detail": "ICPC Regionalist (ICPC ID: FME2AJYZ4PU7)",
+		"href": "https://icpc.global/ICPCID/FME2AJYZ4PU7"
+	},
+	{
+		"id": "codeforces-rating",
+		"label": "Codeforces",
+		"value": "Specialist (Max 1471)",
+		"detail": "Handle: little_ghost, Div. 2 and Div. 3 contests",
+		"href": "https://codeforces.com/profile/little_ghost"
+	},
+	{
+		"id": "leetcode-rating",
+		"label": "LeetCode",
+		"value": "Knight (1917, 500+ Solved)",
+		"detail": "Top 5% globally in algorithms and data structures",
+		"href": "https://leetcode.com/u/k_srirama_srikar/"
+	},
+	{
+		"id": "jee-advanced-2023",
+		"label": "JEE Advanced 2023",
+		"value": "Rank 5,609 / 180,000+",
+		"detail": "Top 3% nationwide"
+	},
+	{
+		"id": "jee-main-2023",
+		"label": "JEE Main 2023",
+		"value": "Rank 5,996 / 1,100,000+",
+		"detail": "99.49 percentile nationwide"
+	}
 ]

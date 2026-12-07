@@ -1,17 +1,21 @@
 <script lang="ts">
 	import ThemeToggle from './ThemeToggle.svelte';
+	import PalettePicker from './PalettePicker.svelte';
 	import Icon from './Icon.svelte';
 	import MobileNav from './MobileNav.svelte';
-	import profileData from '$lib/data/profile.json';
+	import profileData from '#lib/data/profile.json';
+
+	let { onOpenCmd = () => {} }: { onOpenCmd?: () => void } = $props();
 
 	let isDrawerOpen = $state(false);
 
-	const navItems = [
+	const mobileNavItems = [
 		{ label: 'About', href: '/#about' },
 		{ label: 'Experience', href: '/#experience' },
-		{ label: 'Education', href: '/#education' },
 		{ label: 'Projects', href: '/projects' },
+		{ label: 'Writing & Blogs', href: '/blog' },
 		{ label: 'Skills', href: '/#skills' },
+		{ label: 'Education', href: '/#education' },
 		{ label: 'Leadership', href: '/#leadership' },
 		{ label: 'Achievements', href: '/#achievements' },
 		{ label: 'Coding Profiles', href: '/coding-profiles' },
@@ -19,52 +23,66 @@
 	];
 </script>
 
-<header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[var(--bg-page)]/90 border-b border-[var(--border-main)] transition-colors">
-	<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-		<!-- Left: Brand / Avatar + Full Name -->
-		<a href="/" class="flex items-center gap-3 font-semibold text-[var(--text-main)] hover:text-[var(--accent)] transition-colors group min-w-0">
+<header class="glass-panel sticky top-0 z-40 w-full border-b transition-colors">
+	<div
+		class="flex h-14 w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:justify-end"
+	>
+		<!-- Mobile / Tablet Brand (hidden on lg+ where Left Sidebar owns branding & nav) -->
+		<a
+			href="/"
+			class="flex shrink-0 items-center gap-2.5 text-[var(--text-main)] transition-opacity hover:opacity-85 lg:hidden"
+		>
 			<img
 				src={profileData.avatar}
 				alt={profileData.fullName}
-				class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover ring-1 ring-[var(--border-main)] group-hover:ring-[var(--accent)] transition-all shrink-0"
+				class="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-[var(--primary-border)]"
 			/>
-			<span class="text-sm sm:text-base tracking-tight font-semibold truncate">
-				{profileData.fullName}
-			</span>
+			<span class="text-sm font-semibold whitespace-nowrap sm:text-base">Srirama Srikar</span>
 		</a>
 
-		<!-- Right Side Controls: Theme Toggle, Resume & Hamburger Menu Button -->
-		<div class="flex items-center gap-2 sm:gap-3 shrink-0">
-			<!-- Theme Toggle -->
+		<!-- Right Utility Actions -->
+		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+			<button
+				type="button"
+				onclick={onOpenCmd}
+				class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full font-mono text-xs text-[var(--text-faint)] hover:text-[var(--text-main)] sm:w-auto sm:px-3"
+				aria-label="Open command menu"
+				title="Command Menu (Ctrl+K)"
+			>
+				<Icon name="search" size={13} />
+				<span class="hidden sm:inline">Ctrl+K</span>
+			</button>
+
+			<PalettePicker />
+
 			<ThemeToggle />
 
-			<!-- Résumé Button -->
 			<a
 				href={profileData.resumeUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--accent-text)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-xs transition-colors"
+				class="hidden h-8 items-center gap-1.5 rounded-full border border-[var(--primary-border)] bg-[var(--primary-subtle)] px-3.5 text-xs font-medium text-[var(--primary)] backdrop-blur-md transition-colors hover:bg-[var(--primary-btn)] hover:text-white sm:inline-flex"
 			>
-				<Icon name="download" size={14} />
 				<span>Resume</span>
+				<Icon name="external-link" size={12} />
 			</a>
 
-			<!-- Menu Hamburger (Sandwich) Button - always visible across desktop & mobile -->
+			<!-- Mobile & Tablet Menu Button -->
 			<button
 				type="button"
 				onclick={() => (isDrawerOpen = !isDrawerOpen)}
-				class="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-main)] transition-colors flex items-center justify-center cursor-pointer"
+				class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] lg:hidden"
 				aria-label="Toggle navigation menu"
 				title="Menu"
 			>
 				{#if isDrawerOpen}
-					<Icon name="close" size={18} />
+					<Icon name="close" size={16} />
 				{:else}
-					<Icon name="menu" size={18} />
+					<Icon name="menu" size={16} />
 				{/if}
 			</button>
 		</div>
 	</div>
 </header>
 
-<MobileNav isOpen={isDrawerOpen} onClose={() => (isDrawerOpen = false)} {navItems} />
+<MobileNav isOpen={isDrawerOpen} onClose={() => (isDrawerOpen = false)} navItems={mobileNavItems} />
