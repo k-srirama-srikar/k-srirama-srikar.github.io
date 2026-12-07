@@ -1,8 +1,11 @@
+import process from 'node:process';
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+
+const isVercel = Boolean(process.env.VERCEL);
 
 export default defineConfig({
 	plugins: [
@@ -12,13 +15,15 @@ export default defineConfig({
 			// for more information about preprocessors
 			preprocess: vitePreprocess(),
 
-			adapter: adapter({
-				pages: 'build',
-				assets: 'build',
-				fallback: '404.html',
-				precompress: false,
-				strict: true
-			}),
+			adapter: isVercel
+				? adapter()
+				: adapter({
+						pages: 'build',
+						assets: 'build',
+						fallback: '404.html',
+						precompress: false,
+						strict: true
+					}),
 			paths: { base: '' },
 			prerender: { handleHttpError: 'warn' }
 		})
