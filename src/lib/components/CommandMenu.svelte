@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import Icon from './Icon.svelte';
 	import profileData from '#lib/data/profile.json';
@@ -22,6 +23,12 @@
 	let activeIndex = $state(0);
 	let copied = $state(false);
 	let inputEl: HTMLInputElement | undefined = $state();
+	let listEl: HTMLDivElement | undefined = $state();
+
+	function scrollActiveIntoView() {
+		const activeBtn = listEl?.querySelector<HTMLButtonElement>(`[data-cmd-index="${activeIndex}"]`);
+		activeBtn?.scrollIntoView({ block: 'nearest' });
+	}
 
 	function close() {
 		isOpen = false;
@@ -278,10 +285,16 @@
 			close();
 		} else if (e.key === 'ArrowDown') {
 			e.preventDefault();
-			if (filtered.length > 0) activeIndex = (activeIndex + 1) % filtered.length;
+			if (filtered.length > 0) {
+				activeIndex = (activeIndex + 1) % filtered.length;
+				tick().then(scrollActiveIntoView);
+			}
 		} else if (e.key === 'ArrowUp') {
 			e.preventDefault();
-			if (filtered.length > 0) activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+			if (filtered.length > 0) {
+				activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+				tick().then(scrollActiveIntoView);
+			}
 		} else if (e.key === 'Enter' && filtered[activeIndex]) {
 			e.preventDefault();
 			filtered[activeIndex].action();
@@ -312,6 +325,10 @@
 				<input
 					bind:this={inputEl}
 					bind:value={query}
+					oninput={() => {
+						activeIndex = 0;
+						listEl?.scrollTo({ top: 0 });
+					}}
 					type="text"
 					placeholder="Jump to a section, project, or action..."
 					class="w-full border-none bg-transparent text-sm text-[var(--text-main)] placeholder-[var(--text-faint)] focus:outline-none"
@@ -324,11 +341,12 @@
 			</div>
 
 			<!-- Command List -->
-			<div class="max-h-80 space-y-0.5 overflow-y-auto p-2">
+			<div bind:this={listEl} class="max-h-80 space-y-0.5 overflow-y-auto p-2">
 				{#if filtered.length > 0}
 					{#each filtered as item, idx}
 						<button
 							type="button"
+							data-cmd-index={idx}
 							onclick={item.action}
 							onmouseenter={() => (activeIndex = idx)}
 							class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors {idx ===

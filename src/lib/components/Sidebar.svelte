@@ -109,18 +109,18 @@
 
 <aside
 	aria-label="Primary sidebar"
-	class="glass-panel sticky top-0 z-20 hidden h-screen overflow-y-auto border-r px-5 py-6 lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between"
+	class="glass-panel sticky top-4 z-20 my-4 ml-4 hidden h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl border px-4 py-5 lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between"
 >
-	<div class="space-y-6">
+	<div class="space-y-5">
 		<!-- Brand -->
 		<a
 			href="/"
-			class="glass-card flex items-center gap-3 rounded-2xl p-3 hover:border-[var(--primary-border)]"
+			class="group flex items-center gap-3 border-b border-[var(--border-subtle)] px-2 pb-4 transition-opacity hover:opacity-90"
 		>
 			<img
 				src={profileData.avatar}
 				alt={profileData.fullName}
-				class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-[var(--primary-border)]"
+				class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-[var(--primary-border)] transition-transform duration-200 group-hover:scale-105"
 			/>
 			<div class="min-w-0">
 				<div class="truncate text-sm font-semibold text-[var(--text-main)]">Srirama Srikar</div>

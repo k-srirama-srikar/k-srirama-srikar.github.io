@@ -23,64 +23,66 @@
 	];
 </script>
 
-<header class="glass-panel sticky top-0 z-40 w-full border-b transition-colors">
-	<div
-		class="flex h-14 w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:justify-end"
-	>
-		<!-- Mobile / Tablet Brand (hidden on lg+ where Left Sidebar owns branding & nav) -->
-		<a
-			href="/"
-			class="flex shrink-0 items-center gap-2.5 text-[var(--text-main)] transition-opacity hover:opacity-85 lg:hidden"
+<header class="pointer-events-none sticky top-3 z-40 w-full px-3.5 sm:px-7 lg:top-4">
+	<div class="mx-auto flex w-full max-w-4xl items-center justify-end">
+		<div
+			class="glass-panel pointer-events-auto flex h-13 w-full items-center justify-between gap-2 rounded-2xl border px-3.5 transition-colors sm:h-14 sm:gap-4 sm:px-5 lg:h-auto lg:w-auto lg:rounded-full lg:px-2.5 lg:py-1.5"
 		>
-			<img
-				src={profileData.avatar}
-				alt={profileData.fullName}
-				class="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-[var(--primary-border)]"
-			/>
-			<span class="text-sm font-semibold whitespace-nowrap sm:text-base">Srirama Srikar</span>
-		</a>
-
-		<!-- Right Utility Actions -->
-		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-			<button
-				type="button"
-				onclick={onOpenCmd}
-				class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full font-mono text-xs text-[var(--text-faint)] hover:text-[var(--text-main)] sm:w-auto sm:px-3"
-				aria-label="Open command menu"
-				title="Command Menu (Ctrl+K)"
-			>
-				<Icon name="search" size={13} />
-				<span class="hidden sm:inline">Ctrl+K</span>
-			</button>
-
-			<PalettePicker />
-
-			<ThemeToggle />
-
+			<!-- Mobile / Tablet Brand (hidden on lg+ where Left Sidebar owns branding & nav) -->
 			<a
-				href={profileData.resumeUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="hidden h-8 items-center gap-1.5 rounded-full border border-[var(--primary-border)] bg-[var(--primary-subtle)] px-3.5 text-xs font-medium text-[var(--primary)] backdrop-blur-md transition-colors hover:bg-[var(--primary-btn)] hover:text-white sm:inline-flex"
+				href="/"
+				class="flex shrink-0 items-center gap-2.5 text-[var(--text-main)] transition-opacity hover:opacity-85 lg:hidden"
 			>
-				<span>Resume</span>
-				<Icon name="external-link" size={12} />
+				<img
+					src={profileData.avatar}
+					alt={profileData.fullName}
+					class="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-[var(--primary-border)]"
+				/>
+				<span class="text-sm font-semibold whitespace-nowrap sm:text-base">Srirama Srikar</span>
 			</a>
 
-			<!-- Mobile & Tablet Menu Button -->
-			<button
-				type="button"
-				onclick={() => (isDrawerOpen = !isDrawerOpen)}
-				class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] lg:hidden"
-				aria-label="Toggle navigation menu"
-				title="Menu"
-			>
-				{#if isDrawerOpen}
-					<Icon name="close" size={16} />
-				{:else}
-					<Icon name="menu" size={16} />
-				{/if}
-			</button>
+			<!-- Utility Actions -->
+			<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+				<button
+					type="button"
+					onclick={onOpenCmd}
+					class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full font-mono text-xs text-[var(--text-faint)] hover:text-[var(--text-main)] sm:w-auto sm:px-3"
+					aria-label="Open command menu"
+					title="Command Menu (Ctrl+K)"
+				>
+					<Icon name="search" size={13} />
+					<span class="hidden sm:inline">Ctrl+K</span>
+				</button>
+
+				<PalettePicker />
+
+				<ThemeToggle />
+
+				<a
+					href={profileData.resumeUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="hidden h-8 items-center gap-1.5 rounded-full border border-[var(--primary-border)] bg-[var(--primary-subtle)] px-3.5 text-xs font-medium text-[var(--primary)] backdrop-blur-md transition-colors hover:bg-[var(--primary-btn)] hover:text-white sm:inline-flex"
+				>
+					<span>Resume</span>
+					<Icon name="external-link" size={12} />
+				</a>
+
+				<!-- Mobile & Tablet Menu Button -->
+				<button
+					type="button"
+					onclick={() => (isDrawerOpen = !isDrawerOpen)}
+					class="glass-pill inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-main)] lg:hidden"
+					aria-label="Toggle navigation menu"
+					title="Menu"
+				>
+					{#if isDrawerOpen}
+						<Icon name="close" size={16} />
+					{:else}
+						<Icon name="menu" size={16} />
+					{/if}
+				</button>
+			</div>
 		</div>
 	</div>
 </header>

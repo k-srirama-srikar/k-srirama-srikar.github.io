@@ -5,6 +5,7 @@
 	import ExperienceCard from '#lib/components/ExperienceCard.svelte';
 	import EducationCard from '#lib/components/EducationCard.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
+	import Carousel from '#lib/components/Carousel.svelte';
 	import SkillGroup from '#lib/components/SkillGroup.svelte';
 	import AchievementCard from '#lib/components/AchievementCard.svelte';
 	import PositionCard from '#lib/components/PositionCard.svelte';
@@ -38,7 +39,7 @@
 	const positionsData = rawPositions as Position[];
 
 	const featuredProjects = projectsData.filter((p) => p.featured);
-	const recentPosts = allBlogPosts.slice(0, 2);
+	const recentPosts = allBlogPosts;
 
 	let showMoreEducation = $state(false);
 	const primaryEducation = educationData.filter((e) => e.id === 'iit-palakkad');
@@ -74,88 +75,74 @@
 	</div>
 </section>
 
-<!-- 4. Spotlight Projects -->
+<!-- 4. Spotlight Projects (Horizontal 3-Up Carousel on Home) -->
 <section id="projects" class="scroll-mt-16 border-b border-[var(--border-subtle)] py-8 sm:py-10">
-	<div class="mb-5 flex items-center justify-between gap-2 sm:mb-6 sm:gap-4">
-		<div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
-			<span class="h-5 w-1.5 shrink-0 rounded-full bg-[var(--coral)]"></span>
-			<h2 class="truncate text-lg font-semibold tracking-tight text-[var(--text-main)] sm:text-2xl">
-				Spotlight Projects
-			</h2>
-		</div>
-
-		<a
-			href="/projects"
-			class="glass-pill inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--primary-border)] hover:text-[var(--primary)] sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-sm"
-		>
-			<span>All {projectsData.length} Projects</span>
-			<Icon name="arrow-right" size={12} />
-		</a>
-	</div>
-
-	<div class="space-y-4 sm:space-y-5">
+	<Carousel
+		title="Spotlight Projects"
+		accent="terracotta"
+		viewAllHref="/projects"
+		viewAllLabel="All {projectsData.length} Projects"
+		ariaLabel="Spotlight projects carousel"
+	>
 		{#each featuredProjects as project}
-			<ProjectCard {project} variant="featured" />
+			<div
+				class="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+			>
+				<ProjectCard {project} variant="carousel" />
+			</div>
 		{/each}
-	</div>
+	</Carousel>
 </section>
 
-<!-- 5. Recent Writing & Blogs -->
+<!-- 5. Recent Writing & Blogs (Horizontal Carousel on Home) -->
 {#if recentPosts.length > 0}
 	<section id="writing" class="scroll-mt-16 border-b border-[var(--border-subtle)] py-8 sm:py-10">
-		<div class="mb-5 flex items-center justify-between gap-2 sm:mb-6 sm:gap-4">
-			<div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
-				<span class="h-5 w-1.5 shrink-0 rounded-full bg-[var(--sage)]"></span>
-				<h2
-					class="truncate text-lg font-semibold tracking-tight text-[var(--text-main)] sm:text-2xl"
-				>
-					Writing &amp; Blogs
-				</h2>
-			</div>
-
-			<a
-				href="/blog"
-				class="glass-pill inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium text-[var(--text-main)] hover:border-[var(--sage-border)] hover:text-[var(--sage)] sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-sm"
-			>
-				<span>All Blogs</span>
-				<Icon name="arrow-right" size={12} />
-			</a>
-		</div>
-
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+		<Carousel
+			title="Writing & Blogs"
+			accent="sage"
+			viewAllHref="/blog"
+			viewAllLabel="All Blogs"
+			ariaLabel="Writing and blogs carousel"
+		>
 			{#each recentPosts as post}
-				<a
-					href="/blog/{post.slug}"
-					class="glass-card group flex flex-col justify-between rounded-3xl p-5 hover:-translate-y-0.5"
+				<div
+					class="w-[85%] shrink-0 snap-start {recentPosts.length >= 3
+						? 'sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]'
+						: 'sm:w-[calc((100%-1rem)/2)]'}"
 				>
-					<div class="space-y-2.5">
-						<div class="flex items-center gap-2 font-mono text-xs text-[var(--text-faint)]">
-							<span>{formatBlogDate(post.date)}</span>
-							<span>|</span>
-							<span>{post.readingMinutes} min read</span>
+					<a
+						href="/blog/{post.slug}"
+						class="glass-card group flex h-full flex-col justify-between rounded-3xl p-5 hover:-translate-y-0.5"
+					>
+						<div class="space-y-2.5">
+							<div class="flex items-center gap-2 font-mono text-xs text-[var(--text-faint)]">
+								<span>{formatBlogDate(post.date)}</span>
+								<span>|</span>
+								<span>{post.readingMinutes} min read</span>
+							</div>
+							<h3
+								class="text-base font-semibold text-[var(--text-main)] transition-colors group-hover:text-[var(--sage)] sm:text-lg"
+							>
+								{post.title}
+							</h3>
+							<p class="line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">
+								{post.summary}
+							</p>
 						</div>
-						<h3
-							class="text-base font-semibold text-[var(--text-main)] transition-colors group-hover:text-[var(--sage)] sm:text-lg"
-						>
-							{post.title}
-						</h3>
-						<p class="line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">
-							{post.summary}
-						</p>
-					</div>
 
-					<div class="mt-4 flex items-center justify-between gap-2 pt-2">
-						<span class="font-mono text-[11px] text-[var(--text-faint)]">
-							{post.tags.slice(0, 2).join(' / ')}
-						</span>
-						<span class="inline-flex items-center gap-1 text-xs font-medium text-[var(--sage)]">
-							<span>Read</span>
-							<Icon name="arrow-right" size={12} />
-						</span>
-					</div>
-				</a>
+						<div class="mt-4 flex items-center justify-between gap-2 pt-2">
+							<span class="font-mono text-[11px] text-[var(--text-faint)]">
+								{post.tags.slice(0, 2).join(' / ')}
+							</span>
+							<span class="inline-flex items-center gap-1 text-xs font-medium text-[var(--sage)]">
+								<span>Read</span>
+								<Icon name="arrow-right" size={12} />
+							</span>
+						</div>
+					</a>
+				</div>
 			{/each}
-		</div>
+		</Carousel>
 	</section>
 {/if}
 

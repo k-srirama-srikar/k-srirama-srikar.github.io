@@ -4,7 +4,7 @@
 	import socialsData from '#lib/data/socials.json';
 </script>
 
-<section id="hero" class="border-b border-[var(--border-subtle)] pt-5 pb-8 sm:pt-12 sm:pb-10">
+<section id="hero" class="border-b border-[var(--border-subtle)] pt-6 pb-8 sm:pt-7 sm:pb-10">
 	<div class="glass-card relative overflow-hidden rounded-3xl p-5 sm:p-8">
 		<!-- Top accent bar -->
 		<div

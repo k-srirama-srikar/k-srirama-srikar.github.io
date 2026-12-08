@@ -2,8 +2,10 @@
 	import Icon from './Icon.svelte';
 	import type { Project } from '#lib/types.ts';
 
-	let { project, variant = 'featured' }: { project: Project; variant?: 'featured' | 'compact' } =
-		$props();
+	let {
+		project,
+		variant = 'featured'
+	}: { project: Project; variant?: 'featured' | 'carousel' | 'compact' } = $props();
 
 	function formatPeriod(start: string, end: string): string {
 		if (!start) return '';
@@ -138,6 +140,98 @@
 					</a>
 				</div>
 			{/if}
+		</div>
+	</article>
+{:else if variant === 'carousel'}
+	<!-- Vertical Slide Card for Homepage Horizontal Carousel -->
+	<article
+		class="glass-card glass-card-interactive group flex h-full flex-col justify-between rounded-3xl p-4 hover:-translate-y-0.5 sm:p-5"
+	>
+		<div class="space-y-3">
+			{#if project.illustration}
+				<a
+					href={project.hasCaseStudy ? `/projects/${project.slug}` : project.links.github || '#'}
+					class="block overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#F8F3EA] p-1.5"
+					tabindex="-1"
+				>
+					<img
+						src={project.illustration}
+						alt="{project.title} architecture diagram"
+						class="aspect-[16/10] w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+					/>
+				</a>
+			{/if}
+
+			<div class="flex flex-wrap items-center justify-between gap-1.5">
+				{#if project.category}
+					<span
+						class="inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium {categoryStyle(
+							project.category
+						)}"
+					>
+						{project.category}
+					</span>
+				{/if}
+				<span class="font-mono text-[11px] text-[var(--text-faint)] tabular-nums">
+					{formatPeriod(project.startDate, project.endDate)}
+				</span>
+			</div>
+
+			<h3 class="line-clamp-2 text-base leading-snug font-semibold text-[var(--text-main)]">
+				{#if project.hasCaseStudy}
+					<a href="/projects/{project.slug}" class="editorial-link">
+						{project.title}
+					</a>
+				{:else if project.links.github}
+					<a
+						href={project.links.github}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="editorial-link"
+					>
+						{project.title}
+					</a>
+				{:else}
+					{project.title}
+				{/if}
+			</h3>
+
+			<p class="line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+				{project.summary}
+			</p>
+		</div>
+
+		<div class="mt-4 space-y-3 border-t border-[var(--border-subtle)] pt-3">
+			<div class="flex flex-wrap items-center gap-1">
+				{#each project.stack.slice(0, 3) as tech}
+					<span class="linear-chip rounded-full px-2 py-0.5 font-mono text-[10px]">
+						{tech}
+					</span>
+				{/each}
+			</div>
+
+			<div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
+				{#if project.hasCaseStudy}
+					<a
+						href="/projects/{project.slug}"
+						class="inline-flex items-center gap-1 rounded-full bg-[var(--primary-subtle)] px-3 py-1 text-[var(--primary)] transition-colors hover:bg-[var(--primary-btn)] hover:text-white"
+					>
+						<span>Case Study</span>
+						<Icon name="arrow-right" size={12} />
+					</a>
+				{/if}
+				{#if project.links.github}
+					<a
+						href={project.links.github}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="glass-pill inline-flex items-center gap-1 rounded-full px-3 py-1 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+					>
+						<Icon name="github" size={12} />
+						<span>GitHub</span>
+					</a>
+				{/if}
+			</div>
 		</div>
 	</article>
 {:else}
